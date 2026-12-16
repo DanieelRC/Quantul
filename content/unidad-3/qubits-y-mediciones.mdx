@@ -4,8 +4,22 @@ order: "3.1"
 summary: Qué es un qubit, cómo se representa en la esfera de Bloch y qué pasa al medirlo.
 ---
 
-Un qubit es una combinación de los estados $|0\rangle$ y $|1\rangle$:
+<Idea>
+Un qubit es una flecha que apunta a cualquier lugar de una esfera. El polo norte es $|0\rangle$, el polo sur es $|1\rangle$, y todo lo demás es una combinación de ambos.
+</Idea>
 
-$$
-|\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1
-$$
+Un bit clásico vale 0 o 1. Un <Termino id="qubit">qubit</Termino> puede estar en $|0\rangle$, en $|1\rangle$ o en una combinación de los dos, y esa combinación se dibuja como un punto de la esfera de Bloch.
+
+<EsferaBloch theta={1.0472} phi={0.7854} />
+
+Dos ángulos bastan para ubicar el estado: $\theta$ mide cuánto se aleja la flecha del polo norte y $\varphi$ cuánto gira alrededor del eje vertical.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle", texto: "Todo estado de un qubit combina |0⟩ y |1⟩ con dos amplitudes complejas, α y β, que cumplen |α|² + |β|² = 1." },
+  { tex: "|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + \\dots", texto: "El ángulo θ reparte el peso entre los polos: con θ = 0 la flecha está en |0⟩ y con θ = π en |1⟩.", resalta: "theta" },
+  { tex: "|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle", texto: "El ángulo φ es la fase relativa entre las dos amplitudes, y en la esfera se ve como un giro alrededor del eje vertical.", resalta: "phi" }
+]} />
+
+Al medir en la base $\{|0\rangle, |1\rangle\}$ se obtiene $0$ con probabilidad $\cos^2(\theta/2)$ y $1$ con probabilidad $\sin^2(\theta/2)$.
+
+<PruebaloTu pregunta="La flecha de la figura está en θ = π/3. ¿Qué probabilidad hay de obtener 0 al medir?" respuesta="cos²(π/6) = 3/4. La flecha está más cerca del polo norte, así que 0 es el resultado más probable." />

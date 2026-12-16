@@ -59,7 +59,7 @@ export function Figura3D({
             {montada && (
               <Canvas
                 frameloop={enPantalla && !pausada ? "always" : "demand"}
-                camera={{ position: [2.6, 1.6, 2.6], fov: 40 }}
+                camera={{ position: [3.1, 1.9, 3.1], fov: 40 }}
                 dpr={[1, 2]}
                 onCreated={({ gl }) => {
                   gl.domElement.addEventListener("webglcontextlost", (e) => {
