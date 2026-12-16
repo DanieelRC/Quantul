@@ -38,6 +38,7 @@ function Label({ position, children, color }: { position: Vec3; children: string
   // drei Html deja vacía la primera etiqueta si se monta junto con el Canvas (React 19.3);
   // montarlas un ciclo después lo evita.
   const [listo, setListo] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- necesita un render extra tras montar (ver arriba)
   useEffect(() => setListo(true), []);
   if (!listo) return null;
   return (

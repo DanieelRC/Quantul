@@ -14,6 +14,8 @@ export interface CircuitStore {
   placeGate: (op: Operation, column: number) => void;
   removeGate: (column: number, qubit: number) => void;
   moveGate: (from: Cell, to: Cell) => void;
+  /** Reemplaza la operación que toca `qubit` en `column` por `op` (por ejemplo, para cambiar su control). */
+  updateGate: (column: number, qubit: number, op: Operation) => void;
   setParam: (column: number, qubit: number, index: number, value: number) => void;
   setQubits: (n: number) => void;
   setStep: (step: number) => void;
@@ -107,6 +109,13 @@ export function createCircuitStore(initial: Circuit = EMPTY): StoreApi<CircuitSt
         const without = cloneCircuit(get().circuit);
         without.columns[from.column] = without.columns[from.column].filter((o) => !qubitsOf(o).includes(from.qubit));
         commit(withOp(without, moved, to.column));
+      },
+
+      updateGate: (column, qubit, op) => {
+        if (!findOp(column, qubit)) return;
+        const without = cloneCircuit(get().circuit);
+        without.columns[column] = without.columns[column].filter((o) => !qubitsOf(o).includes(qubit));
+        commit(withOp(without, op, column));
       },
 
       setParam: (column, qubit, index, value) => {

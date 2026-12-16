@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import * as webgl from "@/lib/webgl";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
@@ -10,7 +10,7 @@ const Canvas = dynamic(() => import("@react-three/fiber").then((m) => m.Canvas),
   loading: () => <p className="p-4 text-sm text-ink-muted">Cargando figura…</p>,
 });
 
-type Modo = "pendiente" | "3d" | "2d";
+const noop = () => () => {};
 
 export function Figura3D({
   descripcion,
@@ -25,30 +25,31 @@ export function Figura3D({
   compacta?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const [modo, setModo] = useState<Modo>("pendiente");
+  // null en el servidor y durante la hidratación; después, si hay WebGL.
+  const soporta = useSyncExternalStore(noop, () => webgl.hasWebGL(), () => null);
+  const [contextoPerdido, setContextoPerdido] = useState(false);
+  const modo = soporta === null ? "pendiente" : soporta && !contextoPerdido ? "3d" : "2d";
+
+  const sinIO = typeof IntersectionObserver === "undefined";
   const [enPantalla, setEnPantalla] = useState(false);
   const [montada, setMontada] = useState(false);
+  const visible = sinIO || enPantalla;
+  const montar = sinIO || montada;
+
   const reduce = usePrefersReducedMotion();
-  const [pausada, setPausada] = useState(false);
-
-  useEffect(() => {
-    setModo(webgl.hasWebGL() ? "3d" : "2d");
-  }, []);
-
-  useEffect(() => setPausada(reduce), [reduce]);
+  const [pausaManual, setPausaManual] = useState<boolean | null>(null);
+  const pausada = pausaManual ?? reduce;
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || modo !== "3d") return;
-    if (typeof IntersectionObserver === "undefined") {
-      setEnPantalla(true);
-      setMontada(true);
-      return;
-    }
-    const io = new IntersectionObserver(([entry]) => {
-      setEnPantalla(entry.isIntersecting);
-      if (entry.isIntersecting) setMontada(true);
-    }, { rootMargin: "200px" });
+    if (!el || modo !== "3d" || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setEnPantalla(entry.isIntersecting);
+        if (entry.isIntersecting) setMontada(true);
+      },
+      { rootMargin: "200px" },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [modo]);
@@ -59,15 +60,15 @@ export function Figura3D({
       {modo === "3d" && (
         <>
           <div className={`relative aspect-square w-full rounded-lg bg-surface ${compacta ? "max-w-[16rem]" : "max-w-[28rem]"}`}>
-            {montada && (
+            {montar && (
               <Canvas
-                frameloop={enPantalla && !pausada ? "always" : "demand"}
+                frameloop={visible && !pausada ? "always" : "demand"}
                 camera={{ position: [3.1, 1.9, 3.1], fov: 40 }}
                 dpr={[1, 2]}
                 onCreated={({ gl }) => {
                   gl.domElement.addEventListener("webglcontextlost", (e) => {
                     e.preventDefault();
-                    setModo("2d");
+                    setContextoPerdido(true);
                   });
                 }}
               >
@@ -75,13 +76,15 @@ export function Figura3D({
               </Canvas>
             )}
           </div>
-          {!compacta && <button
-            type="button"
-            onClick={() => setPausada((p) => !p)}
-            className="mt-2 rounded-md border border-line px-3 py-1 text-sm font-sans text-ink-muted hover:text-ink"
-          >
-            {pausada ? "Reanudar animación" : "Pausar animación"}
-          </button>}
+          {!compacta && (
+            <button
+              type="button"
+              onClick={() => setPausaManual(!pausada)}
+              className="mt-2 rounded-md border border-line px-3 py-1 text-sm font-sans text-ink-muted hover:text-ink"
+            >
+              {pausada ? "Reanudar animación" : "Pausar animación"}
+            </button>
+          )}
         </>
       )}
       <figcaption className="sr-only">{descripcion}</figcaption>

@@ -109,3 +109,12 @@ test("state() se memoriza mientras no cambie el circuito", () => {
   store.getState().setStep(1);
   expect(store.getState().state()).not.toBe(a);
 });
+
+test("updateGate cambia control y objetivo en un solo paso", () => {
+  const store = createCircuitStore({ numQubits: 3, columns: [[{ gate: "CNOT", targets: [1], controls: [0] }]] });
+  store.getState().updateGate(0, 1, { gate: "CNOT", targets: [0], controls: [2] });
+  expect(store.getState().circuit.columns[0]).toEqual([{ gate: "CNOT", targets: [0], controls: [2] }]);
+  store.getState().updateGate(0, 0, { gate: "CNOT", targets: [0], controls: [0] });
+  expect(store.getState().error).not.toBeNull();
+  expect(store.getState().circuit.columns[0]).toEqual([{ gate: "CNOT", targets: [0], controls: [2] }]);
+});

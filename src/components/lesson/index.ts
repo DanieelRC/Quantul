@@ -5,8 +5,9 @@ import { Termino } from "./Termino";
 import { Figura2D } from "./Figura2D";
 import { Figura3D } from "./Figura3D";
 import { EsferaBloch } from "@/components/viz/bloch/EsferaBloch";
+import { Circuito } from "./Circuito";
 
-export { Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D };
+export { Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D, Circuito };
 
 /** Mapa de componentes disponibles en las lecciones MDX. */
-export const lessonComponents = { Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D, EsferaBloch };
+export const lessonComponents = { Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D, EsferaBloch, Circuito };

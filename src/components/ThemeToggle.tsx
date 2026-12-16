@@ -1,21 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { readStoredTheme, storeTheme, type Theme } from "@/lib/theme";
+import { useSyncExternalStore } from "react";
+import { storeTheme, type Theme } from "@/lib/theme";
+
+const EVENT = "quantul:tema";
+const subscribe = (cb: () => void) => {
+  window.addEventListener(EVENT, cb);
+  return () => window.removeEventListener(EVENT, cb);
+};
+const current = (): Theme => (document.documentElement.dataset.theme === "claro" ? "claro" : "oscuro");
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("oscuro");
-
-  useEffect(() => {
-    setTheme(readStoredTheme() ?? "oscuro");
-  }, []);
+  // El script inicial del layout ya aplicó el tema guardado al <html>; aquí solo se lee.
+  const theme = useSyncExternalStore(subscribe, current, () => "oscuro" as Theme);
 
   function toggle() {
     const next: Theme = theme === "oscuro" ? "claro" : "oscuro";
-    setTheme(next);
     storeTheme(next);
     if (next === "claro") document.documentElement.dataset.theme = "claro";
     else delete document.documentElement.dataset.theme;
+    window.dispatchEvent(new Event(EVENT));
   }
 
   return (
