@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Instrument_Sans, Literata } from "next/font/google";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
