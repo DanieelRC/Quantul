@@ -1,5 +1,6 @@
 import { c, expi, mul } from "./complex";
 import { applyMatrix2 } from "./state";
+import { applyOracle } from "./oracle";
 import type { Matrix2, Operation, SingleGate, StateVector } from "./types";
 
 export type { SingleGate, GateName, Operation } from "./types";
@@ -78,12 +79,6 @@ function applySwap(s: StateVector, a: number, b: number, controls: number[]): vo
   }
 }
 
-let oracleHandler: ((s: StateVector, op: Operation) => void) | null = null;
-/** Lo registra oracle.ts para que applyOperation delegue ORACLE sin dependencia circular. */
-export function registerOracleHandler(fn: (s: StateVector, op: Operation) => void): void {
-  oracleHandler = fn;
-}
-
 /** Aplica una operación al vector de estado, en sitio. MEASURE se ejecuta en runCircuit. */
 export function applyOperation(s: StateVector, op: Operation): void {
   const controls = op.controls ?? [];
@@ -101,8 +96,8 @@ export function applyOperation(s: StateVector, op: Operation): void {
       applySwap(s, op.targets[0], op.targets[1], controls);
       return;
     case "ORACLE":
-      if (!oracleHandler) throw new Error("Los oráculos no están disponibles: importa @/quantum/oracle.");
-      oracleHandler(s, op);
+      if (!op.oracle) throw new TypeError("La operación ORACLE necesita un oráculo.");
+      applyOracle(s, op.oracle, op.targets);
       return;
     case "MEASURE":
       throw new Error("MEASURE se aplica con runCircuit o measureQubit.");
