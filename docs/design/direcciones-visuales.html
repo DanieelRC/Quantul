@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantul · tres direcciones visuales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Instrument+Sans:wght@500;600&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #2a2a2a; color: #ddd; font: 15px/1.5 system-ui, sans-serif; padding: 24px; }
+  .intro { max-width: 70ch; margin: 0 auto 24px; }
+  .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+  .opt { border-radius: 14px; overflow: hidden; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .name { font-size: 13px; opacity: .7; }
+  .h1 { line-height: 1.05; }
+  .body { max-width: 52ch; }
+  .ket { display: flex; align-items: baseline; gap: .4em; flex-wrap: wrap; font-size: 22px; }
+  .amp { padding: 0 .1em; }
+  .fig { display: flex; gap: 18px; align-items: center; }
+  .bars { display: flex; gap: 6px; align-items: flex-end; height: 70px; }
+  .bars span { width: 26px; border-radius: 3px 3px 0 0; }
+  .wheel { width: 64px; height: 64px; border-radius: 50%; background: conic-gradient(from 90deg, hsl(0 75% 62%), hsl(60 75% 62%), hsl(120 75% 62%), hsl(180 75% 62%), hsl(240 75% 62%), hsl(300 75% 62%), hsl(360 75% 62%)); mask: radial-gradient(circle, transparent 42%, #000 43%); }
+  .btn { align-self: flex-start; border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  .legend { display: flex; gap: 14px; font-size: 13px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .swatches { display: flex; gap: 0; border-radius: 6px; overflow: hidden; }
+  .swatches i { flex: 1; height: 22px; }
+
+  /* A · Pizarra nocturna */
+  .a { background: #121A2E; color: #ECE8DD; }
+  .a .h1 { font: 600 44px/1.05 "Instrument Sans"; letter-spacing: -.01em; }
+  .a .body { font: 400 17px/1.65 Literata; color: #C9C6BC; }
+  .a .ket { font-family: Literata; }
+  .a .z { color: #4FD1C5; } .a .o { color: #F5A524; }
+  .a .btn { background: #8DB4FF; color: #121A2E; font-family: "Instrument Sans"; }
+  .a .name, .a .legend { font-family: "Instrument Sans"; color: #9AA4BC; }
+
+  /* B · Plano complejo */
+  .b { background: #17132A; color: #EEEAF7; font-family: "Atkinson Hyperlegible Next"; }
+  .b .h1 { font-weight: 800; font-size: 46px; letter-spacing: -.02em; }
+  .b .body { font-size: 17px; line-height: 1.6; color: #C8C2DE; }
+  .b .ket { font-size: 30px; font-weight: 600; }
+  .b .z { color: #6EE7F0; } .b .o { color: #FF8FA3; }
+  .b .btn { background: #C9A7FF; color: #17132A; }
+  .b .name, .b .legend { color: #A69FC2; }
+
+  /* C · Cámara de niebla */
+  .c { background: #0F1B1C; color: #E4EDE9; }
+  .c .h1 { font: 700 46px/1.02 Fraunces; font-variation-settings: "opsz" 144; }
+  .c .body { font: 400 17px/1.6 "Public Sans"; color: #B9CBC6; }
+  .c .ket { font-family: Fraunces; }
+  .c .z { color: #7FD6FF; } .c .o { color: #FF9E6B; }
+  .c .btn { background: #E8D27A; color: #0F1B1C; font-family: "Public Sans"; }
+  .c .name, .c .legend { font-family: "Public Sans"; color: #8FA8A3; }
+</style>
+</head>
+<body>
+  <p class="intro">Las tres usan tema oscuro, la misma rueda de fase para colorear amplitudes y un par fijo de colores para |0⟩ y |1⟩. Cambian la tipografía, el tono del fondo y el carácter general. La muestra es el arranque de la lección 3.1.</p>
+  <div class="grid">
+
+    <section class="opt a">
+      <div class="name">A · Pizarra nocturna. Literata para leer, Instrument Sans para la interfaz.</div>
+      <div class="swatches"><i style="background:#121A2E"></i><i style="background:#1A2540"></i><i style="background:#ECE8DD"></i><i style="background:#8DB4FF"></i><i style="background:#4FD1C5"></i><i style="background:#F5A524"></i></div>
+      <h2 class="h1">Qubits y mediciones</h2>
+      <p class="body">Un qubit puede estar en |0⟩, en |1⟩ o en cualquier combinación de ambos. Al medirlo, la combinación se rompe y solo queda uno de los dos resultados.</p>
+      <div class="ket"><span class="amp z">cos(θ/2)</span>|0⟩ + <span class="amp o">e<sup>iφ</sup> sin(θ/2)</span>|1⟩</div>
+      <div class="fig"><div class="bars"><span style="height:60px;background:hsl(0 75% 62%)"></span><span style="height:20px;background:hsl(120 75% 62%)"></span><span style="height:45px;background:hsl(240 75% 62%)"></span><span style="height:8px;background:hsl(300 75% 62%)"></span></div><div class="wheel" aria-label="Rueda de fase"></div></div>
+      <div class="legend"><span><i class="dot" style="background:#4FD1C5"></i>|0⟩</span><span><i class="dot" style="background:#F5A524"></i>|1⟩</span><span><i class="dot" style="background:#A7A9AE"></i>clásico</span></div>
+      <button class="btn">Siguiente paso</button>
+    </section>
+
+    <section class="opt b">
+      <div class="name">B · Plano complejo. Atkinson Hyperlegible Next en todo, pensada para pantallas escolares.</div>
+      <div class="swatches"><i style="background:#17132A"></i><i style="background:#221C3D"></i><i style="background:#EEEAF7"></i><i style="background:#C9A7FF"></i><i style="background:#6EE7F0"></i><i style="background:#FF8FA3"></i></div>
+      <h2 class="h1">Qubits y mediciones</h2>
+      <p class="body">Un qubit puede estar en |0⟩, en |1⟩ o en cualquier combinación de ambos. Al medirlo, la combinación se rompe y solo queda uno de los dos resultados.</p>
+      <div class="ket"><span class="amp z">cos(θ/2)</span>|0⟩ + <span class="amp o">e<sup>iφ</sup> sin(θ/2)</span>|1⟩</div>
+      <div class="fig"><div class="bars"><span style="height:60px;background:hsl(0 75% 62%)"></span><span style="height:20px;background:hsl(120 75% 62%)"></span><span style="height:45px;background:hsl(240 75% 62%)"></span><span style="height:8px;background:hsl(300 75% 62%)"></span></div><div class="wheel"></div></div>
+      <div class="legend"><span><i class="dot" style="background:#6EE7F0"></i>|0⟩</span><span><i class="dot" style="background:#FF8FA3"></i>|1⟩</span><span><i class="dot" style="background:#B8B3C9"></i>clásico</span></div>
+      <button class="btn">Siguiente paso</button>
+    </section>
+
+    <section class="opt c">
+      <div class="name">C · Cámara de niebla. Fraunces en títulos y kets, Public Sans en el texto.</div>
+      <div class="swatches"><i style="background:#0F1B1C"></i><i style="background:#172829"></i><i style="background:#E4EDE9"></i><i style="background:#E8D27A"></i><i style="background:#7FD6FF"></i><i style="background:#FF9E6B"></i></div>
+      <h2 class="h1">Qubits y mediciones</h2>
+      <p class="body">Un qubit puede estar en |0⟩, en |1⟩ o en cualquier combinación de ambos. Al medirlo, la combinación se rompe y solo queda uno de los dos resultados.</p>
+      <div class="ket"><span class="amp z">cos(θ/2)</span>|0⟩ + <span class="amp o">e<sup>iφ</sup> sin(θ/2)</span>|1⟩</div>
+      <div class="fig"><div class="bars"><span style="height:60px;background:hsl(0 75% 62%)"></span><span style="height:20px;background:hsl(120 75% 62%)"></span><span style="height:45px;background:hsl(240 75% 62%)"></span><span style="height:8px;background:hsl(300 75% 62%)"></span></div><div class="wheel"></div></div>
+      <div class="legend"><span><i class="dot" style="background:#7FD6FF"></i>|0⟩</span><span><i class="dot" style="background:#FF9E6B"></i>|1⟩</span><span><i class="dot" style="background:#9BA6A4"></i>clásico</span></div>
+      <button class="btn">Siguiente paso</button>
+    </section>
+
+  </div>
+</body>
+</html>
