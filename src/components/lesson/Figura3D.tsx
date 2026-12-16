@@ -16,10 +16,13 @@ export function Figura3D({
   descripcion,
   fallback,
   children,
+  compacta = false,
 }: {
   descripcion: string;
   fallback: ReactNode;
   children: ReactNode;
+  /** Versión pequeña para vistas con varias figuras: sin botón de pausa (no hay animación propia). */
+  compacta?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const [modo, setModo] = useState<Modo>("pendiente");
@@ -51,11 +54,11 @@ export function Figura3D({
   }, [modo]);
 
   return (
-    <figure ref={ref} className="figura my-8" role="figure" aria-label={descripcion}>
+    <figure ref={ref} className={compacta ? "figura" : "figura my-8"} role="figure" aria-label={descripcion}>
       {modo === "2d" && fallback}
       {modo === "3d" && (
         <>
-          <div className="relative aspect-square w-full max-w-[28rem] rounded-lg bg-surface">
+          <div className={`relative aspect-square w-full rounded-lg bg-surface ${compacta ? "max-w-[16rem]" : "max-w-[28rem]"}`}>
             {montada && (
               <Canvas
                 frameloop={enPantalla && !pausada ? "always" : "demand"}
@@ -72,13 +75,13 @@ export function Figura3D({
               </Canvas>
             )}
           </div>
-          <button
+          {!compacta && <button
             type="button"
             onClick={() => setPausada((p) => !p)}
             className="mt-2 rounded-md border border-line px-3 py-1 text-sm font-sans text-ink-muted hover:text-ink"
           >
             {pausada ? "Reanudar animación" : "Pausar animación"}
-          </button>
+          </button>}
         </>
       )}
       <figcaption className="sr-only">{descripcion}</figcaption>
