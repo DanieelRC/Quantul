@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllLessons, getLesson } from "@/content/lessons";
 import { getUnit } from "@/content/units";
+import { MarcarVisita } from "@/components/MarcarVisita";
 
 export const dynamicParams = false;
 
@@ -22,6 +23,7 @@ export default async function LessonPage({ params }: PageProps<"/unidad/[n]/[lec
       <h1 className="mt-2 text-4xl font-semibold tracking-tight">
         <span className="text-ink-muted">{lesson.meta.order}</span> {lesson.meta.title}
       </h1>
+      <MarcarVisita order={lesson.meta.order} />
       <article className="leccion prosa mt-8">{lesson.content}</article>
     </main>
   );
