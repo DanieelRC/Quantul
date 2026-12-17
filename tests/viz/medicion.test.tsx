@@ -37,3 +37,16 @@ test("los controles se alcanzan con el teclado", async () => {
   await userEvent.tab();
   expect(screen.getAllByRole("radio")).toContain(document.activeElement);
 });
+
+test("dos figuras en la misma página no comparten la base elegida", async () => {
+  render(
+    <>
+      <MedicionEnBase />
+      <MedicionEnBase />
+    </>,
+  );
+  const [a, b] = screen.getAllByRole("radiogroup", { name: "Base de medición" });
+  await userEvent.click(within(b).getByRole("radio", { name: /X/ }));
+  expect(within(a).getByRole("radio", { name: /Z/ })).toBeChecked();
+  expect(within(b).getByRole("radio", { name: /X/ })).toBeChecked();
+});

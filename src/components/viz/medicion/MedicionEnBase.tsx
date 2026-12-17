@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Figura3D } from "@/components/lesson/Figura3D";
 import { BlochSphere } from "@/components/viz/bloch/BlochSphere";
 import { BlochFallback } from "@/components/viz/bloch/BlochFallback";
@@ -22,6 +22,7 @@ const pct = (p: number) => `${Math.round(100 * p)} %`;
 /** Esfera con el estado arrastrable, la base de medición elegida y un histograma de 100 mediciones. */
 export function MedicionEnBase({ theta = Math.PI / 3, phi = Math.PI / 4 }: { theta?: number; phi?: number }) {
   const [v, setV] = useState<Vec3>(() => blochFromAngles(theta, phi));
+  const grupo = useId();
   const [base, setBase] = useState<Base>("Z");
   const [tiradas, setTiradas] = useState(0);
   const [conteo, setConteo] = useState<{ mas: number; menos: number } | null>(null);
@@ -59,7 +60,7 @@ export function MedicionEnBase({ theta = Math.PI / 3, phi = Math.PI / 4 }: { the
         <div className="mt-1 flex flex-wrap gap-3">
           {(Object.keys(BASES) as Base[]).map((k) => (
             <label key={k} className="flex items-center gap-1.5 text-sm">
-              <input type="radio" name="base-medicion" checked={base === k} onChange={() => cambiarBase(k)} />
+              <input type="radio" name={grupo} checked={base === k} onChange={() => cambiarBase(k)} />
               {BASES[k].nombre}
             </label>
           ))}

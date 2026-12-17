@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Figura3D } from "@/components/lesson/Figura3D";
 import { BlochSphere } from "@/components/viz/bloch/BlochSphere";
 import { BlochFallback } from "@/components/viz/bloch/BlochFallback";
@@ -37,6 +37,7 @@ function etiqueta(g: string, params: number[]): string {
 /** Esfera de Bloch en la que cada compuerta se ve como un giro animado alrededor de su eje. */
 export function RotacionCompuerta({ theta = 0, phi = 0, compuertas }: { theta?: number; phi?: number; compuertas?: string[] }) {
   const reduce = usePrefersReducedMotion();
+  const listaId = useId();
   const inicial = blochFromAngles(theta, phi);
   const q = useRotationQueue(inicial, { durationMs: 900, reduce });
   const [aplicadas, setAplicadas] = useState<string[]>([]);
@@ -105,8 +106,8 @@ export function RotacionCompuerta({ theta = 0, phi = 0, compuertas }: { theta?: 
       )}
       <p className="mt-3 min-h-6 text-sm" aria-live="polite">{aviso}</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <span className="text-sm text-ink-muted" id="compuertas-aplicadas">Compuertas aplicadas</span>
-        <ol aria-labelledby="compuertas-aplicadas" className="flex flex-wrap gap-1.5">
+        <span className="text-sm text-ink-muted" id={listaId}>Compuertas aplicadas</span>
+        <ol aria-labelledby={listaId} className="flex flex-wrap gap-1.5">
           {aplicadas.map((g, i) => (
             <li key={i} className="rounded bg-surface-2 px-2 py-0.5 text-sm">{g}</li>
           ))}

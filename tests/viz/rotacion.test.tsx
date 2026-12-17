@@ -79,3 +79,16 @@ test("con compuertas limitadas solo muestra esas", () => {
   expect(screen.queryByRole("button", { name: "Aplicar rotación" })).toBeNull();
   expect(screen.getByRole("button", { name: "Aplicar Z" })).toBeInTheDocument();
 });
+
+test("varias figuras en la misma página no repiten ids", () => {
+  vi.spyOn(webgl, "hasWebGL").mockReturnValue(false);
+  const { container } = render(
+    <>
+      <RotacionCompuerta />
+      <RotacionCompuerta />
+    </>,
+  );
+  const ids = [...container.querySelectorAll("[id]")].map((e) => e.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(screen.getAllByRole("list", { name: "Compuertas aplicadas" })).toHaveLength(2);
+});
