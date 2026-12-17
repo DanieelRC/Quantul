@@ -34,6 +34,7 @@ test("las lecciones vecinas siguen el orden del temario", async () => {
 /** Secciones de cada lección de la Unidad 3, según el Plan 2. */
 const SECCIONES_U3: Record<string, { slug: string; secciones: string[] }> = {
   "3.1": { slug: "qubits-y-mediciones", secciones: ["El bit y el qubit", "La esfera de Bloch", "Medir: la regla de Born", "Medir en otras bases", "Varios qubits"] },
+  "3.2": { slug: "compuertas", secciones: ["Compuertas como rotaciones", "Pauli X, Y y Z", "Hadamard", "Fases S, T y P", "Rotaciones RX, RY, RZ y U", "Compuertas de dos qubits", "Universalidad"] },
 };
 
 test("la Unidad 3 tiene sus lecciones con todas sus secciones", async () => {

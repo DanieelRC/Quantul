@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /** Rutas de las lecciones publicadas de la Unidad 3. */
-export const LECCIONES_U3 = ["/unidad/3/qubits-y-mediciones/"];
+export const LECCIONES_U3 = ["/unidad/3/qubits-y-mediciones/", "/unidad/3/compuertas/"];
 
 /** Abre una lección y comprueba que carga sin errores, sin mover la página, con figura y ecuaciones. */
 export async function revisarLeccion(page: Page, ruta: string) {

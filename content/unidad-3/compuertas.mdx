@@ -1,0 +1,166 @@
+---
+title: Compuertas cuánticas
+order: "3.2"
+summary: Las compuertas de un qubit son giros de la esfera de Bloch; las de dos qubits pueden entrelazar.
+---
+
+<Seccion titulo="Compuertas como rotaciones" figura={<RotacionCompuerta theta={0} phi={0} />}>
+
+<Idea>
+Una compuerta de un qubit gira la esfera de Bloch. Cada compuerta tiene su eje y su ángulo, y aplicarla mueve la flecha sin cambiar su largo.
+</Idea>
+
+En un circuito clásico, las compuertas son funciones de bits como AND u OR. En un circuito cuántico, una <Termino id="compuerta">compuerta</Termino> es una matriz $U$ que transforma el vector de estado. No cualquier matriz sirve: tiene que conservar la normalización, porque las probabilidades deben seguir sumando 1.
+
+Prueba los botones de la figura. Cada compuerta dibuja su eje y gira la flecha alrededor de él; la lista de abajo guarda el orden en que las aplicaste.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\psi'\\rangle = U|\\psi\\rangle", texto: "Aplicar una compuerta es multiplicar el estado por una matriz de 2 × 2." },
+  { tex: "U^\\dagger U = I", texto: "La matriz es unitaria: su conjugada transpuesta es su inversa. Así conserva la norma y toda compuerta se puede deshacer." },
+  { tex: "U = e^{i\\alpha}\\,R_{\\hat n}(\\theta) = e^{i\\alpha}\\left(\\cos\\tfrac{\\theta}{2}\\,I - i\\sin\\tfrac{\\theta}{2}\\,\\hat n\\cdot\\vec\\sigma\\right)", texto: "Toda compuerta de un qubit es, salvo una fase global, un giro de ángulo θ alrededor de un eje n̂. Es lo que dibuja la figura." }
+]} />
+
+Que las compuertas sean unitarias tiene una consecuencia importante: la computación cuántica, salvo la medición, es reversible. No hay compuerta que borre información.
+
+<PruebaloTu pregunta="Aplica X dos veces seguidas. ¿Dónde queda la flecha? ¿Qué dice eso de X · X?" respuesta="Vuelve a |0⟩: dos giros de 180° alrededor del mismo eje suman una vuelta completa. Por eso X · X = I." />
+
+<Puente>Los tres giros más simples son los de 180° alrededor de los ejes x, y y z.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Pauli X, Y y Z" figura={<RotacionCompuerta theta={1.0472} phi={0.7854} compuertas={["X", "Y", "Z"]} />}>
+
+<Idea>
+Las compuertas de Pauli giran media vuelta alrededor de un eje: X intercambia $|0\rangle$ y $|1\rangle$, Z invierte el signo de $|1\rangle$, e Y hace las dos cosas.
+</Idea>
+
+La compuerta X es el NOT cuántico: lleva $|0\rangle$ a $|1\rangle$ y viceversa. Z no tiene análogo clásico, porque solo cambia la fase relativa: deja $|0\rangle$ y $|1\rangle$ en su sitio pero cambia $|+\rangle$ por $|-\rangle$. Mira en la figura cómo cada una gira la flecha 180° alrededor de su eje.
+
+<EcuacionGuiada pasos={[
+  { tex: "X = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix},\\quad X|0\\rangle = |1\\rangle,\\quad X|1\\rangle = |0\\rangle", texto: "X intercambia las dos amplitudes: es un giro de π alrededor del eje x." },
+  { tex: "Z = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix},\\quad Z|+\\rangle = |-\\rangle", texto: "Z cambia el signo de la amplitud de |1⟩: es un giro de π alrededor del eje z." },
+  { tex: "Y = \\begin{pmatrix} 0 & -i \\\\ i & 0 \\end{pmatrix} = iXZ", texto: "Y intercambia las amplitudes y agrega fases: es un giro de π alrededor del eje y." },
+  { tex: "X^2 = Y^2 = Z^2 = I", texto: "Las tres son su propia inversa, como corresponde a media vuelta." }
+]} />
+
+Las tres matrices de Pauli, junto con la identidad, forman una base de todas las matrices de 2 × 2. Por eso cualquier compuerta de un qubit se escribe con ellas, como en la ecuación de la sección anterior.
+
+<PruebaloTu pregunta="Un qubit en |0⟩. ¿Qué hace Z? ¿Y qué hace X seguida de Z?" respuesta="Z deja |0⟩ igual, porque la flecha está sobre el eje z. X lo lleva a |1⟩ y luego Z da −|1⟩: la flecha queda en el polo sur, porque el −1 es una fase global." />
+
+<Puente>Hay una compuerta que pasa de la base Z a la base X, y es la más usada de todas.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Hadamard" figura={<RotacionCompuerta theta={0} phi={0} compuertas={["H", "X", "Z"]} />}>
+
+<Idea>
+La Hadamard convierte $|0\rangle$ en $|+\rangle$ y $|1\rangle$ en $|-\rangle$. Es la forma habitual de crear superposición, y en la esfera es media vuelta alrededor del eje que está entre x y z.
+</Idea>
+
+Casi todos los algoritmos empiezan aplicando una <Termino id="hadamard">Hadamard</Termino> a cada qubit: así se pasa de un estado base a una superposición de todos los estados con el mismo peso. Aplica H en la figura y observa el eje diagonal.
+
+<EcuacionGuiada pasos={[
+  { tex: "H = \\tfrac{1}{\\sqrt 2}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix} = \\tfrac{X + Z}{\\sqrt 2}", texto: "H es la suma de X y Z normalizada, así que su eje es (x + z)/√2." },
+  { tex: "H|0\\rangle = |+\\rangle,\\qquad H|1\\rangle = |-\\rangle", texto: "Lleva la base Z a la base X." },
+  { tex: "H^2 = I", texto: "Aplicarla dos veces deshace el cambio: H|+⟩ = |0⟩." },
+  { tex: "HXH = Z,\\qquad HZH = X", texto: "Conjugar con H intercambia los papeles de X y Z: el giro alrededor de x visto desde la base X es un giro alrededor de z." }
+]} />
+
+La última identidad es muy útil para leer circuitos: una Z entre dos Hadamard es una X, y una CNOT entre Hadamard en el objetivo es una CZ.
+
+<PruebaloTu pregunta="Desde |0⟩, aplica H, luego Z, luego H. ¿Dónde termina la flecha? Compara con aplicar solo X." respuesta="En |1⟩, igual que con X. Es la identidad HZH = X vista en la esfera." />
+
+<Puente>Z es media vuelta alrededor del eje z, pero también se puede girar solo una parte.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Fases S, T y P" figura={<RotacionCompuerta theta={1.5708} phi={0} compuertas={["Z", "S", "T"]} />}>
+
+<Idea>
+Las compuertas de fase multiplican la amplitud de $|1\rangle$ por $e^{i\varphi}$. En la esfera, giran la flecha alrededor del eje z sin cambiar su altura.
+</Idea>
+
+La flecha de la figura empieza en $|+\rangle$, sobre el ecuador. Aplica S varias veces y verás que avanza un cuarto de vuelta cada vez: $|+\rangle \to |{+i}\rangle \to |-\rangle \to |{-i}\rangle$. Con T avanza un octavo.
+
+<EcuacionGuiada pasos={[
+  { tex: "P(\\varphi) = \\begin{pmatrix} 1 & 0 \\\\ 0 & e^{i\\varphi} \\end{pmatrix}", texto: "La compuerta de fase general deja |0⟩ igual y multiplica |1⟩ por e^{iφ}." },
+  { tex: "S = P(\\pi/2) = \\begin{pmatrix} 1 & 0 \\\\ 0 & i \\end{pmatrix},\\qquad T = P(\\pi/4)", texto: "S gira 90° y T gira 45° alrededor del eje z." },
+  { tex: "T^2 = S,\\qquad S^2 = Z", texto: "Dos T hacen una S y dos S hacen una Z." },
+  { tex: "S^\\dagger = P(-\\pi/2),\\qquad T^\\dagger = P(-\\pi/4)", texto: "Sus inversas giran en sentido contrario. En Quantul y en Qiskit se llaman S† y T†." }
+]} />
+
+Como solo cambian la fase relativa, estas compuertas no alteran las probabilidades al medir en la base Z. Su efecto aparece cuando se combinan con otras compuertas, por ejemplo con H.
+
+<PruebaloTu pregunta="¿Cuántas T hay que aplicar desde |+⟩ para volver a |+⟩?" respuesta="Ocho: cada T gira 45°, y ocho dan los 360° de una vuelta completa. Es decir, T⁸ = I." />
+
+<Puente>Si los giros alrededor de z pueden tener cualquier ángulo, también los de x y de y.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Rotaciones RX, RY, RZ y U" figura={<RotacionCompuerta theta={0} phi={0} compuertas={["RX", "RY", "RZ"]} />}>
+
+<Idea>
+RX, RY y RZ giran un ángulo cualquiera alrededor de cada eje. Con tres de estos giros se arma cualquier compuerta de un qubit.
+</Idea>
+
+Escribe un ángulo en grados, elige el eje y aplica la rotación. Con RY puedes llevar $|0\rangle$ a cualquier punto del meridiano que pasa por $|+\rangle$; con RZ después, a cualquier punto de la esfera.
+
+<EcuacionGuiada pasos={[
+  { tex: "R_X(\\theta) = e^{-i\\theta X/2} = \\cos\\tfrac{\\theta}{2}\\,I - i\\sin\\tfrac{\\theta}{2}\\,X", texto: "La rotación de ángulo θ alrededor de x. El θ/2 es la misma mitad que aparece en la esfera de Bloch." },
+  { tex: "R_Y(\\theta) = \\begin{pmatrix} \\cos\\tfrac{\\theta}{2} & -\\sin\\tfrac{\\theta}{2} \\\\ \\sin\\tfrac{\\theta}{2} & \\cos\\tfrac{\\theta}{2} \\end{pmatrix}", texto: "RY tiene entradas reales: lleva |0⟩ a cos(θ/2)|0⟩ + sin(θ/2)|1⟩." },
+  { tex: "R_Z(\\theta) = \\begin{pmatrix} e^{-i\\theta/2} & 0 \\\\ 0 & e^{i\\theta/2} \\end{pmatrix} = e^{-i\\theta/2}\\,P(\\theta)", texto: "RZ y la compuerta de fase P solo difieren en una fase global." },
+  { tex: "U(\\theta, \\varphi, \\lambda) = e^{i(\\varphi+\\lambda)/2}\\,R_Z(\\varphi)\\,R_Y(\\theta)\\,R_Z(\\lambda)", texto: "La compuerta U de Qiskit compone tres giros. Con ella se escribe cualquier compuerta de un qubit." }
+]} />
+
+Que una rotación de 360° no sea la identidad, sino $R_X(2\pi) = -I$, es una rareza del $\theta/2$: el signo es una fase global y no se ve en ninguna medición. En la figura, por eso, la flecha vuelve a su sitio.
+
+<PruebaloTu pregunta="¿Qué rotación lleva |0⟩ a |+⟩? ¿Y a |+i⟩?" respuesta="RY(90°) lleva |0⟩ a |+⟩. Para |+i⟩ sirve RX(−90°), o bien RY(90°) seguida de RZ(90°)." />
+
+<Puente>Con un qubit no se puede entrelazar nada. Hacen falta compuertas que actúen sobre dos.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Compuertas de dos qubits" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQANEPZegJ1qbSZKARgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUADFIKEwyHiT1jJEoA" />}>
+
+<Idea>
+La CNOT invierte el qubit objetivo cuando el control vale 1. Aplicada a una superposición, crea entrelazamiento, cosa que ninguna compuerta de un qubit puede hacer.
+</Idea>
+
+El circuito de la figura prepara $|10\rangle$ (el qubit 1 en $|1\rangle$) y aplica una <Termino id="cnot">CNOT</Termino> con control en el qubit 1 y objetivo en el qubit 0. Avanza el paso a paso: como el control vale 1, el objetivo cambia y el estado final es $|11\rangle$.
+
+<EcuacionGuiada pasos={[
+  { tex: "\\text{CNOT}\\,|c\\,t\\rangle = |c\\,,\\ t \\oplus c\\rangle", texto: "La CNOT suma el control al objetivo módulo 2: si el control es 1, aplica X al objetivo." },
+  { tex: "\\text{CZ}\\,|a\\,b\\rangle = (-1)^{ab}|a\\,b\\rangle", texto: "La CZ cambia el signo solo de |11⟩. Es simétrica: da igual cuál qubit se llame control." },
+  { tex: "\\text{SWAP}\\,|a\\,b\\rangle = |b\\,a\\rangle", texto: "SWAP intercambia los estados de dos qubits. Se puede armar con tres CNOT alternando el control." },
+  { tex: "\\text{CNOT}\\,(|+\\rangle\\otimes|0\\rangle) = \\tfrac{1}{\\sqrt 2}\\left(|00\\rangle + |11\\rangle\\right)", texto: "Con el control en |+⟩, la CNOT produce un estado de Bell: los dos qubits quedan entrelazados." }
+]} />
+
+El circuito de abajo construye un SWAP con tres CNOT. El qubit 0 empieza en un estado girado y el qubit 1 en $|0\rangle$; al final, la esfera del qubit 1 muestra el estado que tenía el qubit 0.
+
+<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAlATRD2XoCdaTNJkoAGALp4ADv3pQKYgHQB2cQF9JNEA2as2ALW4heAoQonTZ8kQEZFAZnWa6jFhhABhAHIB5ACpGJoLCVDaSBIRgyHwk5k44Wjpunr4BPPzBcXhEUTHECmEaCS667t7+gRlmtuE50bEiEhrqQA" />
+
+<PruebaloTu pregunta="En el circuito de la figura, quita la X del qubit 1. ¿Qué hace ahora la CNOT y cuál es el estado final?" respuesta="Nada: el control vale 0, así que el objetivo no cambia y el estado se queda en |00⟩." />
+
+<Puente>Con unas cuantas compuertas de uno y dos qubits se puede construir cualquier circuito.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Universalidad">
+
+<Idea>
+Las compuertas de un qubit junto con la CNOT bastan para construir cualquier operación cuántica sobre cualquier número de qubits.
+</Idea>
+
+En lo clásico, la compuerta NAND sola basta para construir cualquier circuito. En lo cuántico pasa algo parecido: un <Termino id="conjunto-universal">conjunto universal</Termino> de compuertas permite construir, o aproximar tanto como se quiera, cualquier matriz unitaria.
+
+<EcuacionGuiada pasos={[
+  { tex: "U = \\prod_k G_k,\\qquad G_k \\in \\{\\text{1 qubit}\\} \\cup \\{\\text{CNOT}\\}", texto: "Cualquier unitaria de n qubits se descompone exactamente en compuertas de un qubit y CNOT (Nielsen y Chuang, sección 4.5)." },
+  { tex: "\\{H,\\ T,\\ \\text{CNOT}\\}", texto: "Con un conjunto finito, como H, T y CNOT, ya no se obtiene toda unitaria exacta, pero sí cualquier aproximación." },
+  { tex: "\\varepsilon \\;\\Rightarrow\\; O\\!\\left(\\log^{c}(1/\\varepsilon)\\right)\\ \\text{compuertas}", texto: "El teorema de Solovay-Kitaev dice que aproximar con error ε cuesta un número de compuertas que crece solo como una potencia del logaritmo de 1/ε." }
+]} />
+
+Esto es lo que permite que un mismo procesador, con un repertorio pequeño de compuertas nativas, ejecute cualquier algoritmo. El precio es que algunas unitarias necesitan muchísimas compuertas: casi todas requieren un número exponencial en la cantidad de qubits.
+
+<PruebaloTu pregunta="La compuerta S no está en el conjunto {H, T, CNOT}. ¿Cómo se obtiene con él?" respuesta="Con dos T: S = T². Y Z = T⁴, también dentro del conjunto." />
+
+</Seccion>
