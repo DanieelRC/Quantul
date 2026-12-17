@@ -2396,5 +2396,77 @@
     ]
    ]
   }
+ },
+ {
+  "name": "dos qubits en |00⟩",
+  "circuit": {
+   "numQubits": 2,
+   "columns": []
+  }
+ },
+ {
+  "name": "H en q0 de dos qubits",
+  "circuit": {
+   "numQubits": 2,
+   "columns": [
+    [
+     {
+      "gate": "H",
+      "targets": [
+       0
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "name": "H en los dos qubits",
+  "circuit": {
+   "numQubits": 2,
+   "columns": [
+    [
+     {
+      "gate": "H",
+      "targets": [
+       0
+      ]
+     },
+     {
+      "gate": "H",
+      "targets": [
+       1
+      ]
+     }
+    ]
+   ]
+  }
+ },
+ {
+  "name": "CNOT sobre |10⟩",
+  "circuit": {
+   "numQubits": 2,
+   "columns": [
+    [
+     {
+      "gate": "X",
+      "targets": [
+       1
+      ]
+     }
+    ],
+    [
+     {
+      "gate": "CNOT",
+      "targets": [
+       0
+      ],
+      "controls": [
+       1
+      ]
+     }
+    ]
+   ]
+  }
  }
 ]

@@ -1,35 +1,124 @@
 ---
 title: Qubits y mediciones
 order: "3.1"
-summary: Qué es un qubit, cómo se representa en la esfera de Bloch y qué pasa al medirlo.
+summary: Qué es un qubit, cómo se representa en la esfera de Bloch y qué pasa al medirlo en cualquier base.
 ---
 
-<Seccion titulo="La esfera de Bloch" figura={<EsferaBloch theta={1.0472} phi={0.7854} />}>
+<Seccion titulo="El bit y el qubit" figura={<EsferaBloch theta={1.5708} phi={0} arrastrable />}>
+
+<Idea>
+Un bit vale 0 o 1. Un qubit puede estar en $|0\rangle$, en $|1\rangle$ o en una combinación de los dos, y esa combinación es un objeto nuevo, no un valor intermedio.
+</Idea>
+
+Un <Termino id="qubit">qubit</Termino> es un sistema cuántico con dos estados distinguibles, que se escriben $|0\rangle$ y $|1\rangle$. Puede ser el spin de un electrón, la polarización de un fotón o dos niveles de energía de un circuito superconductor. Lo que importa para la computación es que su estado general es una <Termino id="superposicion">superposición</Termino> de esos dos.
+
+La flecha de la figura es un qubit en $|+\rangle$, mitad $|0\rangle$ y mitad $|1\rangle$. Arrástrala por la esfera: cada punto de la superficie es un estado distinto.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle", texto: "El estado combina |0⟩ y |1⟩ con dos amplitudes, α y β, que son números complejos." },
+  { tex: "|\\psi\\rangle = \\begin{pmatrix} \\alpha \\\\ \\beta \\end{pmatrix}", texto: "Escrito como vector columna: la primera entrada es la amplitud de |0⟩ y la segunda la de |1⟩." },
+  { tex: "|\\alpha|^2 + |\\beta|^2 = 1", texto: "Las amplitudes no son libres: la suma de sus módulos al cuadrado vale 1. Esa condición se llama normalización y garantiza que las probabilidades sumen 1." }
+]} />
+
+Un bit clásico guarda un solo valor. Un qubit guarda dos amplitudes complejas, pero al leerlo solo entrega un bit: esa tensión entre lo que el estado contiene y lo que se puede extraer de él recorre toda la unidad.
+
+<PruebaloTu pregunta="¿Es α = 1/√2, β = 1/√2 un estado válido? ¿Y α = 1/2, β = 1/2?" respuesta="El primero sí: 1/2 + 1/2 = 1. El segundo no: 1/4 + 1/4 = 1/2, así que no está normalizado. Para corregirlo hay que multiplicar ambas amplitudes por √2." />
+
+<Puente>Con dos amplitudes complejas y una condición de normalización, todo estado de un qubit cabe en una esfera.</Puente>
+
+</Seccion>
+
+<Seccion titulo="La esfera de Bloch" figura={<EsferaBloch theta={1.0472} phi={0.7854} arrastrable />}>
 
 <Idea>
 Un qubit es una flecha que apunta a cualquier lugar de una esfera. El polo norte es $|0\rangle$, el polo sur es $|1\rangle$, y todo lo demás es una combinación de ambos.
 </Idea>
 
-Un bit clásico vale 0 o 1. Un <Termino id="qubit">qubit</Termino> puede estar en $|0\rangle$, en $|1\rangle$ o en una combinación de los dos, y esa combinación se dibuja como un punto de la esfera de Bloch.
+Dos números complejos son cuatro números reales. La normalización quita uno, y otro más desaparece porque la <Termino id="fase-global">fase global</Termino> no se puede observar: $|\psi\rangle$ y $e^{i\gamma}|\psi\rangle$ dan las mismas probabilidades en cualquier medición. Quedan dos ángulos, y dos ángulos ubican un punto en una esfera.
 
-
-Dos ángulos bastan para ubicar el estado: $\theta$ mide cuánto se aleja la flecha del polo norte y $\varphi$ cuánto gira alrededor del eje vertical.
+Pasa el cursor por <Resalta id="theta">el ángulo θ</Resalta>, que mide cuánto se aleja la flecha del polo norte, y por <Resalta id="phi">el ángulo φ</Resalta>, que mide cuánto gira alrededor del eje vertical.
 
 <EcuacionGuiada pasos={[
-  { tex: "|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle", texto: "Todo estado de un qubit combina |0⟩ y |1⟩ con dos amplitudes complejas, α y β, que cumplen |α|² + |β|² = 1." },
+  { tex: "|\\psi\\rangle = \\alpha|0\\rangle + \\beta|1\\rangle", texto: "Se parte de un estado cualquiera y se elige la fase global para que α sea real y no negativa." },
   { tex: "|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + \\dots", texto: "El ángulo θ reparte el peso entre los polos: con θ = 0 la flecha está en |0⟩ y con θ = π en |1⟩.", resalta: "theta" },
-  { tex: "|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle", texto: "El ángulo φ es la fase relativa entre las dos amplitudes, y en la esfera se ve como un giro alrededor del eje vertical.", resalta: "phi" }
+  { tex: "|\\psi\\rangle = \\cos\\tfrac{\\theta}{2}\\,|0\\rangle + e^{i\\varphi}\\sin\\tfrac{\\theta}{2}\\,|1\\rangle", texto: "El ángulo φ es la fase relativa entre las dos amplitudes, y en la esfera se ve como un giro alrededor del eje vertical.", resalta: "phi" },
+  { tex: "\\vec r = (\\sin\\theta\\cos\\varphi,\\ \\sin\\theta\\sin\\varphi,\\ \\cos\\theta)", texto: "Las coordenadas de la punta de la flecha forman el vector de Bloch. Los estados opuestos en la esfera, como |0⟩ y |1⟩, son ortogonales." }
 ]} />
 
-Al medir en la base $\{|0\rangle, |1\rangle\}$ se obtiene $0$ con probabilidad $\cos^2(\theta/2)$ y $1$ con probabilidad $\sin^2(\theta/2)$.
+Fíjate en el $\theta/2$: en la esfera, $|0\rangle$ y $|1\rangle$ están a 180° uno del otro, aunque como vectores son perpendiculares. Por eso el ecuador contiene los estados que mezclan los dos polos a partes iguales, como $|+\rangle$ en el eje $x$ y $|{+i}\rangle$ en el eje $y$.
 
-<PruebaloTu pregunta="La flecha de la figura está en θ = π/3. ¿Qué probabilidad hay de obtener 0 al medir?" respuesta="cos²(π/6) = 3/4. La flecha está más cerca del polo norte, así que 0 es el resultado más probable." />
+<PruebaloTu pregunta="¿Dónde queda en la esfera el estado (|0⟩ − |1⟩)/√2?" respuesta="En el ecuador, con φ = π: es el estado |−⟩, en el extremo negativo del eje x, opuesto a |+⟩." />
+
+<Puente>La esfera dice qué estado tiene el qubit. Falta saber qué se obtiene al medirlo.</Puente>
 
 </Seccion>
 
-<Seccion titulo="Dos qubits a la vez">
+<Seccion titulo="Medir: la regla de Born" figura={<MedicionEnBase theta={2.0944} phi={0} />}>
 
-Con más de un qubit la esfera ya no basta: el estado de dos qubits puede no separarse en dos flechas. El circuito de abajo prepara un estado de Bell. Avanza el paso a paso y observa que, al final, cada qubit por separado queda en el centro de su esfera.
+<Idea>
+Medir un qubit en la base $\{|0\rangle, |1\rangle\}$ da 0 o 1 al azar, con probabilidades que dicta su estado, y después de medir el qubit queda en el resultado obtenido.
+</Idea>
+
+La <Termino id="regla-de-born">regla de Born</Termino> conecta las amplitudes con lo que se ve en el laboratorio. Una sola medición no revela $\alpha$ ni $\beta$: entrega un bit. Solo repitiendo el experimento con muchas copias del mismo estado aparecen las probabilidades.
+
+Pulsa «Medir 100 veces» varias veces. Los conteos cambian de una tanda a otra, pero se reparten alrededor de lo que predice la ecuación.
+
+<EcuacionGuiada pasos={[
+  { tex: "P(0) = |\\alpha|^2,\\qquad P(1) = |\\beta|^2", texto: "La probabilidad de cada resultado es el módulo al cuadrado de su amplitud." },
+  { tex: "P(0) = \\cos^2\\tfrac{\\theta}{2},\\qquad P(1) = \\sin^2\\tfrac{\\theta}{2}", texto: "En términos de la esfera, solo importa la altura de la flecha. La fase φ no cambia estas probabilidades.", resalta: "theta" },
+  { tex: "|\\psi\\rangle \\xrightarrow{\\ \\text{sale } 0\\ } |0\\rangle", texto: "Después de medir, el estado colapsa al resultado: una segunda medición en la misma base repite el valor con certeza." }
+]} />
+
+La figura empieza en $\theta = 2\pi/3$, así que $P(0) = \cos^2(\pi/3) = 1/4$. Arrastra la flecha hacia el polo norte y verás que el porcentaje sube.
+
+<PruebaloTu pregunta="La flecha está en θ = π/3. ¿Qué probabilidad hay de obtener 0 al medir?" respuesta="cos²(π/6) = 3/4. La flecha está más cerca del polo norte, así que 0 es el resultado más probable." />
+
+<Puente>La base {"{"}|0⟩, |1⟩{"}"} no tiene nada de especial: cualquier par de puntos opuestos de la esfera sirve para medir.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Medir en otras bases" figura={<MedicionEnBase theta={1.0472} phi={0.7854} />}>
+
+<Idea>
+Medir en otra base es elegir otro eje de la esfera. La probabilidad de cada resultado depende solo de cuánto se alinea la flecha con ese eje.
+</Idea>
+
+Una <Termino id="base">base</Termino> de un qubit es un par de estados ortogonales, es decir, dos puntos opuestos de la esfera. Además de $\{|0\rangle, |1\rangle\}$ se usan mucho $\{|+\rangle, |-\rangle\}$, en el eje $x$, y $\{|{+i}\rangle, |{-i}\rangle\}$, en el eje $y$. Cambia la base en la figura y observa <Resalta id="eje">el eje de medición</Resalta>, la línea punteada.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\pm\\rangle = \\tfrac{1}{\\sqrt 2}\\left(|0\\rangle \\pm |1\\rangle\\right)", texto: "Los estados de la base X son superposiciones a partes iguales de |0⟩ y |1⟩, con signo + o −." },
+  { tex: "P(+) = |\\langle + |\\psi\\rangle|^2", texto: "La regla de Born vale en cualquier base: la probabilidad es el cuadrado del módulo del producto interno con el estado de la base." },
+  { tex: "P(+) = \\tfrac{1}{2}\\left(1 + \\vec r\\cdot\\hat n\\right)", texto: "En la esfera, la probabilidad solo depende de la proyección del vector de Bloch sobre el eje n̂ de la medición.", resalta: "eje" }
+]} />
+
+Esta es la razón por la que la fase $\varphi$ sí importa. Dos estados con la misma altura dan lo mismo en la base Z, pero se distinguen en la base X o en la base Y.
+
+<PruebaloTu pregunta="Un qubit en |0⟩ se mide en la base X. ¿Qué probabilidades hay de obtener |+⟩ y |−⟩? Compruébalo arrastrando la flecha al polo norte." respuesta="1/2 y 1/2. El polo norte es perpendicular al eje x, así que r·n̂ = 0. Un estado con resultado seguro en una base puede ser completamente aleatorio en otra." />
+
+<Puente>Con un qubit basta una esfera. Con dos, el estado ya no se deja dibujar como dos flechas.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Varios qubits" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1ESgA" />}>
+
+<Idea>
+El estado de $n$ qubits tiene $2^n$ amplitudes, una por cada cadena de bits, y en general no se puede repartir entre los qubits por separado.
+</Idea>
+
+Dos qubits tienen cuatro estados base: $|00\rangle$, $|01\rangle$, $|10\rangle$ y $|11\rangle$. En Quantul, igual que en Qiskit, el bit de la derecha es el qubit 0. El circuito de la figura aplica una Hadamard al qubit 0 y deja el qubit 1 en $|0\rangle$; avanza el paso a paso y mira cómo pasan de una a dos amplitudes.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\psi\\rangle = \\alpha_{00}|00\\rangle + \\alpha_{01}|01\\rangle + \\alpha_{10}|10\\rangle + \\alpha_{11}|11\\rangle", texto: "Cuatro amplitudes complejas, cuyos módulos al cuadrado suman 1." },
+  { tex: "|a\\rangle \\otimes |b\\rangle = (a_0|0\\rangle + a_1|1\\rangle) \\otimes (b_0|0\\rangle + b_1|1\\rangle)", texto: "Si cada qubit tiene su propio estado, el estado conjunto es su producto tensorial. Aquí |a⟩ es el qubit 1 y |b⟩ el qubit 0." },
+  { tex: "= a_0 b_0|00\\rangle + a_0 b_1|01\\rangle + a_1 b_0|10\\rangle + a_1 b_1|11\\rangle", texto: "Las cuatro amplitudes salen de multiplicar las de cada qubit. A los estados que se escriben así se les llama separables." },
+  { tex: "\\tfrac{1}{\\sqrt 2}\\left(|00\\rangle + |11\\rangle\\right) \\neq |a\\rangle\\otimes|b\\rangle", texto: "Este estado no se puede escribir como producto: haría falta a₀b₁ = 0 con a₀b₀ ≠ 0 y a₁b₁ ≠ 0, lo cual es imposible. Es un estado entrelazado." }
+]} />
+
+Con $n$ qubits hay $2^n$ amplitudes: 1 024 con 10 qubits, que es el límite del simulador de Quantul. Esa explosión es la razón por la que simular computadoras cuánticas grandes en una computadora clásica es tan costoso.
+
+<PruebaloTu pregunta="En el circuito de la figura, agrega una H en el qubit 1. ¿Cuántas amplitudes distintas de cero quedan y cuánto vale cada una?" respuesta="Cuatro, todas iguales a 1/2: el estado es |+⟩ ⊗ |+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2, y cada resultado sale con probabilidad 1/4." />
+
+El estado entrelazado del final de la ecuación es un <Termino id="estado-de-bell">estado de Bell</Termino>, y es el tema de la Lección 3.3. El circuito de abajo lo prepara: avanza el paso a paso y observa que, al final, la esfera de cada qubit por separado queda vacía, con la flecha en el centro.
 
 <Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJEoA" />
 
