@@ -9,9 +9,21 @@ App didáctica de computación cuántica en español: lecciones con figuras 2D y
 - `npm test` pruebas de Vitest
 - `npm run e2e` pruebas de Playwright contra `out/` en el puerto 4173 (corre `npm run build` antes)
 
+## Lecciones publicadas
+
+Unidad 3, Fundamentos de cómputo cuántico:
+
+- 3.1 Qubits y mediciones: esfera de Bloch arrastrable y medición en las bases Z, X e Y con histograma.
+- 3.2 Compuertas cuánticas: cada compuerta de un qubit como un giro animado de la esfera alrededor de su eje.
+- 3.3 Circuitos cuánticos: estados de Bell y GHZ, medición parcial y no clonación, en el editor de circuitos.
+- 3.4 Protocolos cuánticos: teleportación paso a paso con tres esferas, codificación superdensa y BB84 con espía.
+- 3.5 Programación cuántica: el circuito junto a su código Qiskit, que se actualiza al editar.
+
+Cada lección es un MDX en `content/unidad-<n>/` dividido en `<Seccion titulo="…" figura={…}>`: en escritorio la figura queda fija a la derecha del texto y en celular va arriba. Cada sección lleva `<Idea>`, `<EcuacionGuiada>`, `<PruebaloTu>` y un `<Puente>` hacia la siguiente; `<Resalta id="…">` resalta en la figura la parte que nombra el texto. Todo circuito que muestran las lecciones está en `tests/reference/circuits.json` y se compara contra Qiskit.
+
 ## Simulador
 
-`src/quantum/` es TypeScript puro, sin React: vector de estado de hasta 10 qubits, matriz de densidad de hasta 4, compuertas con las convenciones de Qiskit (el qubit 0 es el bit menos significativo), oráculos, medición con semilla, canales de ruido, exportador a Qiskit y enlaces comprimidos.
+`src/quantum/` es TypeScript puro, sin React: vector de estado de hasta 10 qubits, matriz de densidad de hasta 4, compuertas con las convenciones de Qiskit (el qubit 0 es el bit menos significativo), oráculos, medición con semilla, canales de ruido, exportador a Qiskit y enlaces comprimidos. `bloch-ops.ts` traduce cada compuerta de un qubit a un giro de la esfera, y `protocols/` contiene la teleportación y BB84 sobre el mismo simulador.
 
 Los resultados se comparan contra Qiskit con tolerancia 1e-10. Para regenerar los valores de referencia:
 

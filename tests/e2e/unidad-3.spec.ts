@@ -50,7 +50,9 @@ for (const ruta of LECCIONES_U3) {
 test("la navegación encadena las lecciones de la Unidad 3 en orden", async ({ page }) => {
   for (let i = 0; i < LECCIONES_U3.length - 1; i++) {
     await page.goto(LECCIONES_U3[i]);
-    await page.getByRole("navigation", { name: "Navegación entre lecciones" }).getByRole("link", { name: /Lección siguiente/ }).click();
+    // Con el teclado: un clic por coordenadas puede caer en otro elemento si la página aún se acomoda al cargar las figuras.
+    await page.getByRole("navigation", { name: "Navegación entre lecciones" }).getByRole("link", { name: /Lección siguiente/ }).focus();
+    await page.keyboard.press("Enter");
     await expect(page).toHaveURL(new RegExp(LECCIONES_U3[i + 1].replaceAll("/", "\\/") + "$"));
   }
 });
