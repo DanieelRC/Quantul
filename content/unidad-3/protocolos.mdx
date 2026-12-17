@@ -1,0 +1,74 @@
+---
+title: Protocolos cuánticos
+order: "3.4"
+summary: Teleportación, codificación superdensa y distribución de claves BB84, los tres protocolos que muestran para qué sirve el entrelazamiento.
+---
+
+<Seccion titulo="Teleportación" figura={<Teleportacion theta={1.1} phi={2.3} />}>
+
+<Idea>
+Con un par entrelazado y dos bits clásicos, Alicia puede transferir a Bob el estado de un qubit sin conocerlo y sin enviar el qubit.
+</Idea>
+
+Alicia tiene un qubit en un estado $|\psi\rangle$ que no conoce, y medirlo lo destruiría. Lo que sí tiene es la mitad de un par de Bell que comparte con Bob. La <Termino id="teleportacion">teleportación</Termino> usa ese par para que, al final, el qubit de Bob quede exactamente en $|\psi\rangle$.
+
+Avanza paso a paso en la figura. Elige un resultado de medición fijo o déjalo al azar: en los cuatro casos, la esfera de Bob termina igual que la de Alicia al principio. Fíjate en <Resalta id="q2">el qubit de Bob</Resalta> durante la ecuación.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\psi\\rangle\\otimes|\\Phi^+\\rangle = (\\alpha|0\\rangle + \\beta|1\\rangle)\\otimes\\tfrac{1}{\\sqrt 2}(|00\\rangle + |11\\rangle)", texto: "El estado inicial de los tres qubits: el de Alicia y el par de Bell compartido.", resalta: "q0" },
+  { tex: "\\xrightarrow{\\ \\text{CNOT},\\ H\\ } \\tfrac{1}{2}\\Big[\\,|00\\rangle_A(\\alpha|0\\rangle + \\beta|1\\rangle) + |01\\rangle_A(\\alpha|1\\rangle + \\beta|0\\rangle)", texto: "Tras la CNOT y la H de Alicia, el estado se reescribe según lo que medirá Alicia. Aquí |m₀ m₁⟩_A lista primero su qubit q0 y luego q1." },
+  { tex: "\\quad +\\, |10\\rangle_A(\\alpha|0\\rangle - \\beta|1\\rangle) + |11\\rangle_A(\\alpha|1\\rangle - \\beta|0\\rangle)\\,\\Big]", texto: "En cada uno de los cuatro términos, el qubit de Bob es |ψ⟩ salvo una X, una Z o ambas.", resalta: "q2" },
+  { tex: "|\\psi\\rangle = Z^{m_0} X^{m_1}\\,|\\text{Bob}\\rangle", texto: "Alicia mide, obtiene m₀ y m₁ con probabilidad 1/4 cada combinación, y se los envía a Bob. Bob aplica X si m₁ = 1 y luego Z si m₀ = 1.", resalta: "q2" }
+]} />
+
+La teleportación no viola la relatividad: sin los dos bits de Alicia, que viajan por un canal clásico, el qubit de Bob está en un estado completamente aleatorio. Tampoco copia el estado, porque la medición de Alicia destruye el original. Es la base de la comunicación cuántica entre procesadores.
+
+<PruebaloTu pregunta="Fija el resultado m0 = 0, m1 = 1 y llega al último paso. ¿Qué corrección aplica Bob? Comprueba que su esfera coincide con la del inicio." respuesta="Solo X, porque m1 = 1 y m0 = 0. La flecha de q2 en el último paso queda en el mismo θ y φ que la de q0 en el primero." />
+
+<Puente>La teleportación gasta dos bits clásicos para enviar un qubit. El protocolo inverso usa un qubit para enviar dos bits.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Codificación superdensa" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJ0uoxYYQADU3b+gqlaky59kMvUuvG56hnhEpubElhJetvIOHFxBukKeEkA" />}>
+
+<Idea>
+Si Alicia y Bob comparten un par entrelazado, Alicia puede enviar dos bits clásicos mandando un solo qubit.
+</Idea>
+
+Un qubit, medido, solo entrega un bit. Pero si ya comparte un par de Bell con Bob, Alicia puede elegir entre cuatro operaciones sobre su mitad, y cada una lleva el par a un estado de Bell distinto. Bob distingue los cuatro y recupera dos bits. El circuito de la figura envía el mensaje 10: avanza el paso a paso y mira que Bob termina con $|10\rangle$.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\Phi^+\\rangle = \\tfrac{1}{\\sqrt 2}(|00\\rangle + |11\\rangle)", texto: "Las dos primeras columnas preparan el par: el qubit 0 es de Alicia y el qubit 1 es de Bob." },
+  { tex: "m_1 m_0:\\quad 00 \\to I,\\quad 10 \\to X,\\quad 01 \\to Z,\\quad 11 \\to ZX", texto: "Para enviar el mensaje m₁m₀, Alicia aplica X a su qubit si m₁ = 1 y luego Z si m₀ = 1." },
+  { tex: "I \\to |\\Phi^+\\rangle,\\quad X \\to |\\Psi^+\\rangle,\\quad Z \\to |\\Phi^-\\rangle,\\quad ZX \\to |\\Psi^-\\rangle", texto: "Cada operación lleva el par a un estado de Bell distinto (el último, salvo una fase global). Después Alicia envía su qubit a Bob." },
+  { tex: "(H\\otimes I)\\,\\text{CNOT}_{0\\to 1}\\ :\\ |\\text{Bell}\\rangle \\to |m_1 m_0\\rangle", texto: "Bob deshace el circuito que creó el par, con una CNOT y una H. Así cada estado de Bell se vuelve un estado base y al medir lee el mensaje." }
+]} />
+
+La codificación superdensa no rompe ningún límite: el par entrelazado tuvo que llegar antes a los dos lados. Lo que muestra es que el entrelazamiento es un recurso que se puede gastar para comunicar más.
+
+<PruebaloTu pregunta="Cambia la X de Alicia por una Z. ¿Qué mensaje lee Bob? ¿Y si pones X y Z?" respuesta="Con Z, Bob lee 01: el estado final es |01⟩. Con X y luego Z, lee 11." />
+
+<Puente>El entrelazamiento y la no clonación también sirven para algo muy práctico: detectar a un espía.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Distribución de claves BB84" figura={<BB84 />}>
+
+<Idea>
+En BB84, Alicia envía bits codificados en bases al azar. Si alguien intercepta los qubits, la medición lo delata: aparece una tasa de error cercana al 25 %.
+</Idea>
+
+El protocolo de Bennett y Brassard, de 1984, permite a Alicia y Bob acordar una clave secreta. No usa entrelazamiento, sino la idea de las bases de la Lección 3.1: un qubit preparado en una base y medido en otra da un resultado aleatorio. Activa a Eva en la figura y compara la tasa de error con y sin ella.
+
+<EcuacionGuiada pasos={[
+  { tex: "0 \\to |0\\rangle \\text{ o } |+\\rangle,\\qquad 1 \\to |1\\rangle \\text{ o } |-\\rangle", texto: "Alicia elige un bit al azar y una base al azar: la base + es {|0⟩, |1⟩} y la base × es {|+⟩, |−⟩}." },
+  { tex: "\\text{Bob mide en } + \\text{ o } \\times \\text{ al azar}", texto: "Bob no sabe qué base usó Alicia. Cuando coincide, lee el bit correcto; cuando no, obtiene 0 o 1 con probabilidad 1/2." },
+  { tex: "\\text{bases públicas} \\Rightarrow \\text{clave} \\approx n/2 \\text{ bits}", texto: "Al terminar, comparan en público qué bases usaron, sin revelar los bits, y se quedan solo con los bits de las rondas coincidentes." },
+  { tex: "P(\\text{error}) = \\tfrac{1}{2}\\cdot\\tfrac{1}{2} = \\tfrac{1}{4}", texto: "Si Eva mide cada qubit en una base al azar y lo reenvía, la mitad de las veces elige mal y altera el qubit; entonces Bob obtiene el bit equivocado la mitad de esas veces." }
+]} />
+
+Para detectar a Eva, Alicia y Bob sacrifican una parte de la clave y comparan esos bits en público. Si la tasa de error se acerca al 25 %, alguien estuvo escuchando y descartan la clave. Eva no puede evitarlo copiando los qubits, porque el teorema de no clonación lo prohíbe.
+
+<PruebaloTu pregunta="Sin Eva, ¿por qué la tasa de error es exactamente 0 %? ¿Y por qué la clave tiene cerca de la mitad de los bits enviados?" respuesta="Cuando las bases coinciden, Bob mide el qubit en la misma base en que fue preparado y obtiene el bit de Alicia con certeza. Las bases coinciden con probabilidad 1/2, así que se queda la mitad de las rondas." />
+
+</Seccion>

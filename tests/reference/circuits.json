@@ -1922,7 +1922,7 @@
   }
  },
  {
-  "name": "codificación superdensa 01",
+  "name": "codificación superdensa 10",
   "circuit": {
    "numQubits": 2,
    "columns": [
@@ -1976,7 +1976,7 @@
   }
  },
  {
-  "name": "codificación superdensa 10",
+  "name": "codificación superdensa 01",
   "circuit": {
    "numQubits": 2,
    "columns": [
