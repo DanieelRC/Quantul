@@ -1,0 +1,140 @@
+---
+title: Circuitos cuánticos
+order: "3.3"
+summary: Cómo se lee un circuito, cómo crea superposición y entrelazamiento, y por qué un estado cuántico no se puede copiar.
+---
+
+<Seccion titulo="Cómo se lee un circuito" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgMwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AXxx1GLDO04hufARUoBGCVJANmrAEoBNBUv6CqAJlF4ADr3pRVwgHQBWCVZraZrAMI+AGsa8pqqWeERgyDwkjjga4qISQA" />}>
+
+<Idea>
+Un circuito cuántico se lee de izquierda a derecha: cada línea horizontal es un qubit y cada columna es un instante en el que se aplican compuertas.
+</Idea>
+
+Un <Termino id="circuito">circuito</Termino> es la forma estándar de escribir un algoritmo cuántico. Todos los qubits empiezan en $|0\rangle$. Las compuertas de una misma columna actúan sobre qubits distintos, así que da igual en qué orden se apliquen dentro de la columna. La línea de arriba es el qubit 0.
+
+El circuito de la figura aplica H a los qubits 0 y 1, una rotación RY al qubit 2 y después una Toffoli, que invierte el qubit 2 solo si los otros dos valen 1. Usa el control de paso para ver el estado tras cada columna.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\psi_0\\rangle = |000\\rangle", texto: "Antes de la primera columna, todo está en |0⟩." },
+  { tex: "|\\psi_1\\rangle = \\big(R_Y(0.5) \\otimes H \\otimes H\\big)\\,|000\\rangle", texto: "La primera columna aplica tres compuertas a la vez. Como tocan qubits distintos, su efecto conjunto es el producto tensorial de las tres." },
+  { tex: "|\\psi_2\\rangle = \\text{CCX}\\,|\\psi_1\\rangle", texto: "La segunda columna aplica la Toffoli al resultado." },
+  { tex: "U_{\\text{circuito}} = U_2\\,U_1", texto: "Al escribir el producto de matrices, el orden se invierte: la primera columna queda a la derecha porque es la primera que actúa sobre el estado." }
+]} />
+
+Al dibujar un circuito se lee hacia la derecha, pero al escribir su matriz se compone hacia la izquierda. Es la misma convención que $f(g(x))$: primero se aplica $g$.
+
+<PruebaloTu pregunta="Sin mirar el editor: si quitas la RY del qubit 2, ¿con qué probabilidad termina el qubit 2 en |1⟩?" respuesta="Con probabilidad 1/4. El qubit 2 empieza en |0⟩ y la Toffoli solo lo invierte cuando los qubits 0 y 1 valen 1, lo que pasa en uno de los cuatro términos de la superposición." />
+
+<Puente>Basta una columna de Hadamard para poner a todos los qubits en superposición a la vez.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Superposición y producto tensorial" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AXxx1GLDO04hufARUoBGCaIlA" />}>
+
+<Idea>
+Una Hadamard en cada uno de $n$ qubits produce la superposición de los $2^n$ estados base con el mismo peso. Es el punto de partida de muchos algoritmos.
+</Idea>
+
+En la figura, una Hadamard en cada qubit lleva $|00\rangle$ a una superposición de los cuatro estados base. El estado sigue siendo separable: cada qubit está en $|+\rangle$ por su cuenta, y la esfera de cada uno lo muestra.
+
+<EcuacionGuiada pasos={[
+  { tex: "H\\otimes H\\,|00\\rangle = |+\\rangle\\otimes|+\\rangle", texto: "Cada Hadamard actúa sobre su propio qubit." },
+  { tex: "= \\tfrac{1}{2}\\left(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle\\right)", texto: "Al desarrollar el producto aparecen los cuatro estados base, cada uno con amplitud 1/2." },
+  { tex: "H^{\\otimes n}|0\\rangle^{\\otimes n} = \\frac{1}{\\sqrt{2^n}}\\sum_{x=0}^{2^n - 1}|x\\rangle", texto: "Con n qubits salen 2ⁿ términos con amplitud 1/√(2ⁿ). Así se consigue evaluar una función sobre todas las entradas a la vez, como se verá en la Unidad 4." }
+]} />
+
+Que el estado contenga $2^n$ términos no quiere decir que se puedan leer: al medir sale una sola cadena de bits, cada una con probabilidad $1/2^n$. La utilidad de la superposición aparece cuando otras compuertas hacen que las amplitudes interfieran.
+
+<PruebaloTu pregunta="Agrega un tercer qubit con su H. ¿Cuántos estados base aparecen y con qué amplitud?" respuesta="Ocho, cada uno con amplitud 1/(2√2) ≈ 0.354, es decir, probabilidad 1/8." />
+
+<Puente>Un estado separable se describe qubit por qubit. Los más interesantes no se dejan describir así.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Entrelazamiento y estados de Bell" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJEoA" />}>
+
+<Idea>
+Dos qubits están entrelazados cuando su estado conjunto no se puede escribir como producto de un estado por qubit. Medir uno de ellos determina lo que dará el otro.
+</Idea>
+
+El circuito de la figura es el más famoso de la computación cuántica: una H seguida de una CNOT. Produce un <Termino id="estado-de-bell">estado de Bell</Termino>, en el que los dos qubits dan siempre el mismo resultado al medirlos, aunque cada uno por separado sea completamente aleatorio. Mira las esferas al final: las dos flechas desaparecen en el centro.
+
+<EcuacionGuiada pasos={[
+  { tex: "|00\\rangle \\xrightarrow{H_0} \\tfrac{1}{\\sqrt 2}\\left(|00\\rangle + |01\\rangle\\right)", texto: "La H pone el qubit 0 en superposición." },
+  { tex: "\\xrightarrow{\\text{CNOT}_{0\\to 1}} \\tfrac{1}{\\sqrt 2}\\left(|00\\rangle + |11\\rangle\\right) = |\\Phi^+\\rangle", texto: "La CNOT invierte el qubit 1 solo en el término donde el qubit 0 vale 1. Los dos qubits quedan correlacionados." },
+  { tex: "|\\Phi^\\pm\\rangle = \\tfrac{1}{\\sqrt 2}\\left(|00\\rangle \\pm |11\\rangle\\right),\\quad |\\Psi^\\pm\\rangle = \\tfrac{1}{\\sqrt 2}\\left(|01\\rangle \\pm |10\\rangle\\right)", texto: "Hay cuatro estados de Bell, ortogonales entre sí. Juntos forman una base de dos qubits." },
+  { tex: "\\vec r_0 = \\vec r_1 = \\vec 0", texto: "En un estado de Bell, el vector de Bloch de cada qubit tiene largo 0: por separado no tiene dirección alguna. Toda la información está en las correlaciones." }
+]} />
+
+Los cuatro estados de Bell salen del mismo circuito cambiando el estado de entrada: con X en el qubit 0 antes de empezar se obtiene $|\Phi^-\rangle$, y con X en el qubit 1, $|\Psi^+\rangle$.
+
+<PruebaloTu pregunta="Modifica el circuito para obtener |Ψ−⟩ = (|01⟩ − |10⟩)/√2." respuesta="Agrega una X al qubit 0 y otra al qubit 1 antes de la H. El editor mostrará −1/√2 |01⟩ + 1/√2 |10⟩, que es −|Ψ−⟩: el signo de diferencia es una fase global." />
+
+<Puente>Con tres qubits, el entrelazamiento se puede extender a todos a la vez.</Puente>
+
+</Seccion>
+
+<Seccion titulo="El estado GHZ" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgMwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJ0uoxYYQy9Zu39BVAExGip88T2GkhJAA" />}>
+
+<Idea>
+El estado GHZ entrelaza tres qubits: los tres dan siempre el mismo resultado al medirlos, y ninguno por separado tiene un estado propio.
+</Idea>
+
+El estado de Greenberger, Horne y Zeilinger extiende el estado de Bell a más qubits. Se prepara igual: una H en el primer qubit y una cadena de CNOT que copia su valor, en la base Z, a los demás.
+
+<EcuacionGuiada pasos={[
+  { tex: "|000\\rangle \\xrightarrow{H_0} \\tfrac{1}{\\sqrt 2}\\left(|000\\rangle + |001\\rangle\\right)", texto: "La H pone el qubit 0 en superposición." },
+  { tex: "\\xrightarrow{\\text{CNOT}_{0\\to1}} \\tfrac{1}{\\sqrt 2}\\left(|000\\rangle + |011\\rangle\\right)", texto: "La primera CNOT entrelaza el qubit 1 con el 0." },
+  { tex: "\\xrightarrow{\\text{CNOT}_{1\\to2}} \\tfrac{1}{\\sqrt 2}\\left(|000\\rangle + |111\\rangle\\right) = |\\text{GHZ}\\rangle", texto: "La segunda extiende la correlación al qubit 2. Al medir salen 000 o 111, cada uno con probabilidad 1/2." }
+]} />
+
+El estado GHZ es frágil: basta medir uno de los tres qubits para destruir el entrelazamiento de todos. Por eso se usa para comprobar la calidad de los procesadores cuánticos.
+
+<PruebaloTu pregunta="Agrega un cuarto qubit y extiende la cadena. ¿Qué dos cadenas de bits salen al medir?" respuesta="0000 y 1111, cada una con probabilidad 1/2. El estado es (|0000⟩ + |1111⟩)/√2." />
+
+<Puente>¿Qué pasa si solo se mide uno de los qubits entrelazados?</Puente>
+
+</Seccion>
+
+<Seccion titulo="Medición parcial" figura={<Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJ0uoxYYQAWQCiAQQDKAVQBKzzdv5BKitRCSA" />}>
+
+<Idea>
+Medir algunos qubits de un estado entrelazado cambia también el estado de los que no se midieron.
+</Idea>
+
+El circuito prepara $|\Phi^+\rangle$ y mide solo el qubit 0. Avanza hasta la medición y mira el histograma: tras medir, el estado ya no es una superposición de $|00\rangle$ y $|11\rangle$, sino uno solo de los dos. El qubit 1 nunca se midió, pero su resultado ya está fijado.
+
+<EcuacionGuiada pasos={[
+  { tex: "|\\Phi^+\\rangle = \\tfrac{1}{\\sqrt 2}|00\\rangle + \\tfrac{1}{\\sqrt 2}|11\\rangle", texto: "Antes de medir, los dos resultados conjuntos tienen probabilidad 1/2." },
+  { tex: "P(q_0 = m) = \\sum_{x:\\ x_0 = m} |\\alpha_x|^2", texto: "La probabilidad de un resultado parcial suma las probabilidades de todos los estados base compatibles con él." },
+  { tex: "|\\psi\\rangle \\xrightarrow{\\ q_0 = 1\\ } \\frac{\\sum_{x:\\ x_0 = 1}\\alpha_x|x\\rangle}{\\sqrt{P(q_0 = 1)}} = |11\\rangle", texto: "Tras medir, se conservan solo los términos compatibles con el resultado y se renormalizan." }
+]} />
+
+Esto no permite enviar mensajes más rápido que la luz: quien tiene el qubit 1 ve un resultado aleatorio igual que antes, y solo al comparar con el resultado del qubit 0, por un canal clásico, aparece la correlación.
+
+<PruebaloTu pregunta="En el estado (|00⟩ + |01⟩ + |10⟩)/√3 se mide el qubit 1 y sale 0. ¿En qué estado queda el qubit 0?" respuesta="En (|0⟩ + |1⟩)/√2 = |+⟩. Se conservan los términos |00⟩ y |01⟩, cuyas probabilidades suman 2/3, y al renormalizar cada uno queda con amplitud 1/√2." />
+
+<Puente>Si las CNOT copian valores, ¿se puede copiar un estado cuántico cualquiera?</Puente>
+
+</Seccion>
+
+<Seccion titulo="No clonación">
+
+<Idea>
+No existe una operación cuántica que copie un estado desconocido. Esta prohibición es la base de la criptografía cuántica.
+</Idea>
+
+En la sección del estado GHZ, las CNOT parecían copiar el valor del qubit 0 a los demás. Lo hacen con los estados base $|0\rangle$ y $|1\rangle$, pero el <Termino id="no-clonacion">teorema de no clonación</Termino> dice que ninguna compuerta puede hacerlo con todos los estados.
+
+<EcuacionGuiada pasos={[
+  { tex: "U\\,|\\psi\\rangle|0\\rangle = |\\psi\\rangle|\\psi\\rangle\\quad\\text{para todo } |\\psi\\rangle", texto: "Supón que existe una compuerta U que clona: recibe |ψ⟩ y un qubit en blanco, y devuelve dos copias." },
+  { tex: "U|0\\rangle|0\\rangle = |00\\rangle,\\qquad U|1\\rangle|0\\rangle = |11\\rangle", texto: "En particular, debe clonar los estados base. La CNOT lo hace." },
+  { tex: "U\\,|+\\rangle|0\\rangle = \\tfrac{1}{\\sqrt 2}\\left(U|00\\rangle + U|10\\rangle\\right) = \\tfrac{1}{\\sqrt 2}\\left(|00\\rangle + |11\\rangle\\right)", texto: "Pero U es lineal, así que sobre |+⟩ = (|0⟩ + |1⟩)/√2 da la suma de los resultados anteriores: un estado de Bell." },
+  { tex: "|+\\rangle|+\\rangle = \\tfrac{1}{2}\\left(|00\\rangle + |01\\rangle + |10\\rangle + |11\\rangle\\right) \\neq \\tfrac{1}{\\sqrt 2}\\left(|00\\rangle + |11\\rangle\\right)", texto: "Y eso no es |+⟩|+⟩. La suposición lleva a una contradicción: no hay U que clone todos los estados." }
+]} />
+
+La no clonación explica por qué un espía no puede copiar los qubits que viajan en un protocolo de distribución de claves sin dejar huella, y por qué la corrección de errores cuántica necesita ideas distintas de la simple repetición.
+
+<PruebaloTu pregunta="Si clonar estados desconocidos fuera posible, ¿cómo podrías averiguar las amplitudes de un qubit con una sola copia?" respuesta="Haciendo muchas copias y midiéndolas: las frecuencias de los resultados darían las probabilidades en cada base. La no clonación impide esto, y por eso una sola copia de un estado desconocido revela muy poco." />
+
+</Seccion>
