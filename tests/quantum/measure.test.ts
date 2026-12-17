@@ -52,3 +52,15 @@ test("las probabilidades suman 1", () => {
   const p = probabilities(bell());
   expect(p.reduce((a, b) => a + b, 0)).toBeCloseTo(1);
 });
+
+test("collapseQubit fuerza el resultado y devuelve su probabilidad", async () => {
+  const { collapseQubit } = await import("@/quantum/measure");
+  const { createState, amplitude } = await import("@/quantum/state");
+  const { applyOperation } = await import("@/quantum/gates");
+  const s = createState(1);
+  applyOperation(s, { gate: "RY", targets: [0], params: [Math.PI / 3] });
+  const p = collapseQubit(s, 0, 1);
+  expect(p).toBeCloseTo(0.25, 12);
+  expect(amplitude(s, 1).re).toBeCloseTo(1, 12);
+  expect(amplitude(s, 0).re).toBe(0);
+});

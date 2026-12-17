@@ -52,6 +52,23 @@ export function sampleCounts(s: StateVector, shots: number, seed: number): Recor
   return counts;
 }
 
+/** Proyecta el qubit q sobre `result` y renormaliza en sitio; devuelve la probabilidad que tenía ese resultado. */
+export function collapseQubit(s: StateVector, q: number, result: 0 | 1): number {
+  const bit = 1 << q;
+  const dim = 1 << s.numQubits;
+  const d = s.data;
+  let p1 = 0;
+  for (let i = 0; i < dim; i++) if (i & bit) p1 += d[2 * i] ** 2 + d[2 * i + 1] ** 2;
+  const keep = result === 1 ? p1 : 1 - p1;
+  const k = keep > 0 ? 1 / Math.sqrt(keep) : 0;
+  for (let i = 0; i < dim; i++) {
+    const match = (i & bit ? 1 : 0) === result;
+    d[2 * i] = match ? d[2 * i] * k : 0;
+    d[2 * i + 1] = match ? d[2 * i + 1] * k : 0;
+  }
+  return keep;
+}
+
 /** Mide el qubit q: colapsa y renormaliza el estado en sitio. */
 export function measureQubit(s: StateVector, q: number, rng: () => number): 0 | 1 {
   const bit = 1 << q;
@@ -60,12 +77,6 @@ export function measureQubit(s: StateVector, q: number, rng: () => number): 0 | 
   let p1 = 0;
   for (let i = 0; i < dim; i++) if (i & bit) p1 += d[2 * i] ** 2 + d[2 * i + 1] ** 2;
   const result: 0 | 1 = rng() < p1 ? 1 : 0;
-  const keep = result === 1 ? p1 : 1 - p1;
-  const k = keep > 0 ? 1 / Math.sqrt(keep) : 0;
-  for (let i = 0; i < dim; i++) {
-    const match = (i & bit ? 1 : 0) === result;
-    d[2 * i] = match ? d[2 * i] * k : 0;
-    d[2 * i + 1] = match ? d[2 * i + 1] * k : 0;
-  }
+  collapseQubit(s, q, result);
   return result;
 }
