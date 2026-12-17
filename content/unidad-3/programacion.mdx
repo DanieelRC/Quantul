@@ -1,0 +1,96 @@
+---
+title: Programación cuántica
+order: "3.5"
+summary: De un circuito dibujado a un programa de Qiskit, cómo obtener su estado o sus mediciones y qué cambia en hardware real.
+---
+
+<Seccion titulo="Del circuito al código" figura={<CircuitoConCodigo inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJEoA" />}>
+
+<Idea>
+Un circuito y un programa de Qiskit son la misma cosa escrita de dos maneras: cada compuerta del dibujo es una línea de código.
+</Idea>
+
+<Termino id="qiskit">Qiskit</Termino> es la biblioteca de Python de IBM para programar computadoras cuánticas, y es la que se usa en las prácticas del curso. La figura muestra el circuito de Bell junto a su código. Edita el circuito: agrega o quita compuertas y mira cómo cambia el código al instante. Con «Copiar código» lo llevas a tu propio cuaderno de Python.
+
+<EcuacionGuiada pasos={[
+  { tex: "\\texttt{qc = QuantumCircuit(2)}", texto: "Se crea un circuito de dos qubits. Todos empiezan en |0⟩, igual que en el editor." },
+  { tex: "\\texttt{qc.h(0)}", texto: "Cada compuerta es un método del circuito con el qubit sobre el que actúa. Esta es la H de la primera columna." },
+  { tex: "\\texttt{qc.cx(0, 1)}", texto: "Las compuertas controladas reciben primero el control y después el objetivo: la CNOT de la segunda columna." },
+  { tex: "\\texttt{print(qc.draw())}", texto: "Qiskit dibuja el circuito en texto. El qubit 0 aparece arriba, igual que en Quantul." }
+]} />
+
+Como Quantul usa el mismo orden de qubits que Qiskit, el estado que ves en el editor es exactamente el que Qiskit calcula. Las pruebas de la app lo comprueban contra Qiskit con un error menor que $10^{-10}$.
+
+<PruebaloTu pregunta="Agrega una RX en el qubit 1 y cambia su ángulo. ¿Cómo aparece el ángulo en el código?" respuesta="Como el primer argumento de qc.rx, en radianes, seguido del qubit: por ejemplo qc.rx(0.785, 1). Qiskit, como Quantul, mide los ángulos en radianes." />
+
+<Puente>Un circuito sin mediciones se puede simular de dos formas: pidiendo su estado completo o muestreando resultados.</Puente>
+
+</Seccion>
+
+<Seccion titulo="QuantumCircuit, Statevector y Sampler" figura={<CircuitoConCodigo inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJ0uoxYYQAWQCiAQQDKAVQBKzzdv5BKiscW3kHFw8fPy5eQL1DSQkgA" />}>
+
+<Idea>
+Statevector da el estado completo, algo que solo un simulador puede hacer. Sampler da conteos de mediciones, que es lo único que entrega una computadora cuántica real.
+</Idea>
+
+El circuito de la figura agrega una columna de mediciones. Compara su código con el de la sección anterior: al haber mediciones, el programa ya no pide el vector de estado, sino que ejecuta el circuito muchas veces y cuenta los resultados.
+
+<EcuacionGuiada pasos={[
+  { tex: "\\texttt{estado = Statevector(qc)}", texto: "Sin mediciones, Statevector calcula las 2ⁿ amplitudes del estado final, como la vista de ket del editor." },
+  { tex: "\\texttt{qc = QuantumCircuit(2, 2)}", texto: "Para medir hacen falta bits clásicos donde guardar los resultados: el segundo número es cuántos." },
+  { tex: "\\texttt{qc.measure(0, 0)}", texto: "Mide el qubit 0 y guarda el resultado en el bit clásico 0." },
+  { tex: "\\texttt{StatevectorSampler().run([qc], shots=1024)}", texto: "El sampler ejecuta el circuito 1 024 veces y devuelve cuántas veces salió cada cadena de bits, como el histograma del editor." }
+]} />
+
+En un laboratorio no existe Statevector: el estado de un qubit no se puede leer, solo medir. Statevector es una herramienta de simulación, muy útil para aprender y para depurar, pero los programas que se envían a hardware real siempre terminan en mediciones.
+
+<PruebaloTu pregunta="Con el circuito medido, ¿qué cadenas de bits espera ver el sampler y con qué frecuencia?" respuesta="Solo 00 y 11, cada una cerca de 512 veces de 1 024. Nunca 01 ni 10, porque el estado de Bell correlaciona los dos qubits." />
+
+<Puente>El mismo código puede correr en un procesador real, con algunos pasos más.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Simulador y hardware real">
+
+<Idea>
+Un procesador real solo ejecuta unas pocas compuertas nativas y comete errores. Antes de enviarle un circuito hay que traducirlo, y sus resultados nunca son tan limpios como los del simulador.
+</Idea>
+
+Quantul no ejecuta circuitos en hardware real: todo se simula en tu navegador. Para correrlos en un procesador de IBM Quantum se usa el paquete <Termino id="qiskit-ibm-runtime">qiskit-ibm-runtime</Termino> y una cuenta propia, cuyas credenciales nunca deben compartirse ni subirse a un repositorio.
+
+<EcuacionGuiada pasos={[
+  { tex: "\\texttt{service = QiskitRuntimeService()}", texto: "Se conecta con la cuenta de IBM Quantum, con las credenciales guardadas en tu computadora." },
+  { tex: "\\texttt{backend = service.least\\_busy(simulator=False)}", texto: "Se elige un procesador real, por ejemplo el que tiene la cola más corta." },
+  { tex: "\\texttt{isa = generate\\_preset\\_pass\\_manager(backend=backend).run(qc)}", texto: "El circuito se traduce a las compuertas nativas del procesador y a su conectividad: no todos los qubits pueden hacer una CNOT entre sí." },
+  { tex: "\\texttt{SamplerV2(mode=backend).run([isa])}", texto: "El trabajo entra a la cola. Cuando termina, los conteos llegan con ruido: aparecen algunas veces resultados que en el simulador tenían probabilidad 0." }
+]} />
+
+En hardware real, el estado de Bell suele dar unos cuantos 01 y 10 por cada cien mediciones. Esos errores vienen de compuertas imperfectas, de la pérdida de coherencia de los qubits y de lecturas equivocadas, y son el tema de la lección de ruido de la Unidad 4.
+
+<PruebaloTu pregunta="Si un procesador solo tiene CNOT entre qubits vecinos y tu circuito pide una CNOT entre los qubits 0 y 2, ¿qué puede hacer el traductor?" respuesta="Insertar compuertas SWAP para acercar los estados: por ejemplo, intercambiar los qubits 1 y 2, aplicar la CNOT entre 0 y 1, y deshacer el intercambio. Cada SWAP son tres CNOT más, y por eso más ruido." />
+
+<Puente>Lo mejor para aprender a programar es practicar. Los retos de la siguiente sección se resuelven en el editor.</Puente>
+
+</Seccion>
+
+<Seccion titulo="Practica" figura={<CircuitoConCodigo inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG0BdAXyA" />}>
+
+<Idea>
+Leer código cuántico se aprende escribiéndolo: arma cada circuito en el editor y compara el código que genera con el que imaginaste.
+</Idea>
+
+El editor de la figura empieza vacío, con dos qubits. Resuelve los retos y revisa el código antes de ver la respuesta. Puedes agregar qubits con «Agregar qubit».
+
+<EcuacionGuiada pasos={[
+  { tex: "\\texttt{qc.x(0)}\\ \\to\\ |01\\rangle", texto: "Un circuito se arma de izquierda a derecha, y el código lista las compuertas en ese mismo orden, columna por columna." },
+  { tex: "\\texttt{qc.h(0); qc.h(1)}", texto: "Dos compuertas en la misma columna aparecen bajo el mismo comentario «Columna»." },
+  { tex: "\\texttt{qc.cz(0, 1)}", texto: "Cada compuerta de la paleta tiene su método: CZ es qc.cz, SWAP es qc.swap y la Toffoli es qc.ccx." }
+]} />
+
+<PruebaloTu pregunta="Reto 1: prepara |Ψ+⟩ = (|01⟩ + |10⟩)/√2. ¿Qué tres líneas de compuertas tiene el código?" respuesta="qc.x(1), qc.h(0) y qc.cx(0, 1): X en el qubit 1 antes del circuito de Bell." />
+
+<PruebaloTu pregunta="Reto 2: con tres qubits, prepara el estado GHZ. ¿Cuántas CNOT necesitas?" respuesta="Dos: qc.h(0), qc.cx(0, 1) y qc.cx(1, 2). Con n qubits hacen falta n − 1 CNOT." />
+
+<PruebaloTu pregunta="Reto 3: arma el circuito H, Z, H en un qubit y compáralo con una sola X. ¿Dan el mismo estado?" respuesta="Sí: HZH = X, así que ambos llevan |0⟩ a |1⟩. El código es distinto, pero el Statevector es el mismo." />
+
+</Seccion>

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /** Rutas de las lecciones publicadas de la Unidad 3. */
-export const LECCIONES_U3 = ["/unidad/3/qubits-y-mediciones/", "/unidad/3/compuertas/", "/unidad/3/circuitos/", "/unidad/3/protocolos/"];
+export const LECCIONES_U3 = ["/unidad/3/qubits-y-mediciones/", "/unidad/3/compuertas/", "/unidad/3/circuitos/", "/unidad/3/protocolos/", "/unidad/3/programacion/"];
 
 /** Abre una lección y comprueba que carga sin errores, sin mover la página, con figura y ecuaciones. */
 export async function revisarLeccion(page: Page, ruta: string) {
@@ -46,3 +46,11 @@ for (const ruta of LECCIONES_U3) {
     expect(figura!.height).toBeLessThanOrEqual(800);
   });
 }
+
+test("la navegación encadena las lecciones de la Unidad 3 en orden", async ({ page }) => {
+  for (let i = 0; i < LECCIONES_U3.length - 1; i++) {
+    await page.goto(LECCIONES_U3[i]);
+    await page.getByRole("navigation", { name: "Navegación entre lecciones" }).getByRole("link", { name: /Lección siguiente/ }).click();
+    await expect(page).toHaveURL(new RegExp(LECCIONES_U3[i + 1].replaceAll("/", "\\/") + "$"));
+  }
+});

@@ -37,6 +37,7 @@ const SECCIONES_U3: Record<string, { slug: string; secciones: string[] }> = {
   "3.2": { slug: "compuertas", secciones: ["Compuertas como rotaciones", "Pauli X, Y y Z", "Hadamard", "Fases S, T y P", "Rotaciones RX, RY, RZ y U", "Compuertas de dos qubits", "Universalidad"] },
   "3.3": { slug: "circuitos", secciones: ["Cómo se lee un circuito", "Superposición y producto tensorial", "Entrelazamiento y estados de Bell", "El estado GHZ", "Medición parcial", "No clonación"] },
   "3.4": { slug: "protocolos", secciones: ["Teleportación", "Codificación superdensa", "Distribución de claves BB84"] },
+  "3.5": { slug: "programacion", secciones: ["Del circuito al código", "QuantumCircuit, Statevector y Sampler", "Simulador y hardware real", "Practica"] },
 };
 
 test("la Unidad 3 tiene sus lecciones con todas sus secciones", async () => {
