@@ -3,10 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Html, Line, OrbitControls } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { BASIS_COLORS } from "@/lib/theme";
+import { BASIS_COLORS, CLASSICAL_COLOR } from "@/lib/theme";
 import { anglesFromBloch, arcPoints, fromThree, toThree, type Vec3 } from "./geometry";
 
 export type BlochVector = { v: Vec3; label?: string };
+/** Eje dibujado de −v a v, con la etiqueta en el extremo + (por ejemplo, el eje de medición). */
+export type BlochAxis = { v: Vec3; label: string };
 
 const AXIS_COLOR = "#5a6788";
 const VECTOR_COLOR = "#ECE8DD";
@@ -62,7 +64,7 @@ function useResaltado(): string | null {
  * Contenido de la escena de la esfera de Bloch (va dentro de un <Canvas>, por ejemplo el de Figura3D).
  * Un vector de longitud menor que 1 se dibuja dentro de la esfera (estado mixto o qubit entrelazado).
  */
-export function BlochSphere({ vectors, onDrag }: { vectors: BlochVector[]; onDrag?: (v: Vec3) => void }) {
+export function BlochSphere({ vectors, onDrag, axis }: { vectors: BlochVector[]; onDrag?: (v: Vec3) => void; axis?: BlochAxis }) {
   const [dragging, setDragging] = useState(false);
   const resalta = useResaltado();
   const first = vectors[0]?.v;
@@ -98,6 +100,20 @@ export function BlochSphere({ vectors, onDrag }: { vectors: BlochVector[]; onDra
       <Label position={toThree([1.35, 0, 0])}>|+⟩</Label>
       <Label position={toThree([0, 1.35, 0])}>|+i⟩</Label>
       <Label position={toThree([0, 0, 1.32])} color={BASIS_COLORS.zero}>|0⟩</Label>
+
+      {axis && (
+        <>
+          <Line
+            points={[toThree([-axis.v[0] * 1.2, -axis.v[1] * 1.2, -axis.v[2] * 1.2]), toThree([axis.v[0] * 1.2, axis.v[1] * 1.2, axis.v[2] * 1.2])]}
+            color={resalta === "eje" ? HIGHLIGHT : CLASSICAL_COLOR}
+            lineWidth={resalta === "eje" ? 4 : 2}
+            dashed
+            dashSize={0.08}
+            gapSize={0.05}
+          />
+          <Label position={toThree([axis.v[0] * 1.45, axis.v[1] * 1.45, axis.v[2] * 1.45])} color={CLASSICAL_COLOR}>{axis.label}</Label>
+        </>
+      )}
 
       {arcs && (
         <>
