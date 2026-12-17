@@ -1,4 +1,5 @@
-export type Vec3 = [number, number, number];
+export type { Vec3 } from "@/quantum/bloch-ops";
+import type { Vec3 } from "@/quantum/bloch-ops";
 
 const TAU = 2 * Math.PI;
 
