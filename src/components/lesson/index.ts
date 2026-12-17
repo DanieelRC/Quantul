@@ -10,10 +10,11 @@ import { Seccion } from "./Seccion";
 import { Puente } from "./Puente";
 import { Resalta } from "./Resalta";
 import { MedicionEnBase } from "@/components/viz/medicion/MedicionEnBase";
+import { RotacionCompuerta } from "@/components/viz/rotacion/RotacionCompuerta";
 
 export { Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D, Circuito, Seccion, Puente, Resalta };
 
 /** Mapa de componentes disponibles en las lecciones MDX. */
 export const lessonComponents = {
-  Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D, EsferaBloch, Circuito, Seccion, Puente, Resalta, MedicionEnBase,
+  Idea, EcuacionGuiada, PruebaloTu, Termino, Figura2D, Figura3D, EsferaBloch, Circuito, Seccion, Puente, Resalta, MedicionEnBase, RotacionCompuerta,
 };
