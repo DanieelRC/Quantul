@@ -42,3 +42,13 @@ test("en el paso de la medición se muestra lo que envía Alicia", async () => {
   for (let i = 0; i < 4; i++) await userEvent.click(screen.getByRole("button", { name: "Siguiente paso" }));
   expect(screen.getByText("Alicia envía: m0 = 1, m1 = 0")).toBeInTheDocument();
 });
+
+test("resalta la esfera del qubit que pide la ecuación", async () => {
+  const { act } = await import("@testing-library/react");
+  render(<Teleportacion />);
+  act(() => {
+    window.dispatchEvent(new CustomEvent("quantul:resalta", { detail: "q2" }));
+  });
+  const bob = screen.getByText("Qubit de Bob (q2)").parentElement!;
+  expect(bob).toHaveAttribute("data-resaltado", "true");
+});

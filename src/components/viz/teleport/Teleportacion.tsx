@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Figura3D } from "@/components/lesson/Figura3D";
 import { BlochSphere } from "@/components/viz/bloch/BlochSphere";
 import { BlochFallback } from "@/components/viz/bloch/BlochFallback";
@@ -33,6 +33,13 @@ export function Teleportacion({ theta = 1.1, phi = 2.3 }: { theta?: number; phi?
   const [opcion, setOpcion] = useState("azar");
   const [semilla, setSemilla] = useState(1);
   const [paso, setPaso] = useState(0);
+  const [resalta, setResalta] = useState<string | null>(null);
+
+  useEffect(() => {
+    const on = (e: Event) => setResalta((e as CustomEvent<string | null>).detail ?? null);
+    window.addEventListener("quantul:resalta", on);
+    return () => window.removeEventListener("quantul:resalta", on);
+  }, []);
 
   const medidas = OPCIONES.find((o) => o.valor === opcion)?.medidas;
   const pasos = useMemo(() => teleportSteps(estado.theta, estado.phi, medidas, semilla), [estado, medidas, semilla]);
@@ -51,7 +58,7 @@ export function Teleportacion({ theta = 1.1, phi = 2.3 }: { theta?: number; phi?
         {actual.blochs.map((v, q) => {
           const descripcion = describir(NOMBRES[q], v);
           return (
-            <div key={q}>
+            <div key={q} data-resaltado={resalta === `q${q}` || undefined} className="rounded-lg p-1 data-[resaltado]:ring-2 data-[resaltado]:ring-accent">
               <p className="mb-1 text-sm text-ink-muted">{NOMBRES[q]}</p>
               <Figura3D compacta descripcion={descripcion} fallback={<BlochFallback vectors={[{ v }]} />}>
                 <BlochSphere vectors={[{ v }]} />
