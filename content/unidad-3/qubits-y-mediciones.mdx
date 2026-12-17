@@ -4,13 +4,14 @@ order: "3.1"
 summary: Qué es un qubit, cómo se representa en la esfera de Bloch y qué pasa al medirlo.
 ---
 
+<Seccion titulo="La esfera de Bloch" figura={<EsferaBloch theta={1.0472} phi={0.7854} />}>
+
 <Idea>
 Un qubit es una flecha que apunta a cualquier lugar de una esfera. El polo norte es $|0\rangle$, el polo sur es $|1\rangle$, y todo lo demás es una combinación de ambos.
 </Idea>
 
 Un bit clásico vale 0 o 1. Un <Termino id="qubit">qubit</Termino> puede estar en $|0\rangle$, en $|1\rangle$ o en una combinación de los dos, y esa combinación se dibuja como un punto de la esfera de Bloch.
 
-<EsferaBloch theta={1.0472} phi={0.7854} />
 
 Dos ángulos bastan para ubicar el estado: $\theta$ mide cuánto se aleja la flecha del polo norte y $\varphi$ cuánto gira alrededor del eje vertical.
 
@@ -24,8 +25,12 @@ Al medir en la base $\{|0\rangle, |1\rangle\}$ se obtiene $0$ con probabilidad $
 
 <PruebaloTu pregunta="La flecha de la figura está en θ = π/3. ¿Qué probabilidad hay de obtener 0 al medir?" respuesta="cos²(π/6) = 3/4. La flecha está más cerca del polo norte, así que 0 es el resultado más probable." />
 
-## Dos qubits a la vez
+</Seccion>
+
+<Seccion titulo="Dos qubits a la vez">
 
 Con más de un qubit la esfera ya no basta: el estado de dos qubits puede no separarse en dos flechas. El circuito de abajo prepara un estado de Bell. Avanza el paso a paso y observa que, al final, cada qubit por separado queda en el centro de su esfera.
 
 <Circuito inicial="N4IgdgrgtgihBGBLALgZxALgEwBoQGMB7AG2jHQwG1LQBzAQ2QFNMQAJEPZegJ1qbSZKABgC6AX1E4aIBs1YBhAHIB5ACqcQ3PgIqUAjFIKEwyHiT1jJEoA" />
+
+</Seccion>

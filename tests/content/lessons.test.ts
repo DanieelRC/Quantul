@@ -20,3 +20,13 @@ test("hay cuatro unidades con los títulos del temario", () => {
   expect(UNITS.map((u) => u.n)).toEqual([1, 2, 3, 4]);
   expect(UNITS[2].title).toBe("Fundamentos de cómputo cuántico");
 });
+
+test("las lecciones vecinas siguen el orden del temario", async () => {
+  const { getAdjacentLessons } = await import("@/content/lessons");
+  const all = getAllLessons();
+  const i = all.findIndex((l) => l.slug === "qubits-y-mediciones");
+  const { prev, next } = getAdjacentLessons(3, "qubits-y-mediciones");
+  expect(prev?.slug ?? null).toBe(all[i - 1]?.slug ?? null);
+  expect(next?.slug ?? null).toBe(all[i + 1]?.slug ?? null);
+  expect(getAdjacentLessons(3, "no-existe")).toEqual({ prev: null, next: null });
+});

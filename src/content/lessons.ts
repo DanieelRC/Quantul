@@ -84,3 +84,11 @@ export async function getLesson(
   });
   return { meta: readMeta(unit, slug, raw), content };
 }
+
+/** Lección anterior y siguiente en el orden del temario, entre todas las publicadas. */
+export function getAdjacentLessons(unit: number, slug: string): { prev: LessonMeta | null; next: LessonMeta | null } {
+  const all = getAllLessons();
+  const i = all.findIndex((l) => l.unit === unit && l.slug === slug);
+  if (i < 0) return { prev: null, next: null };
+  return { prev: all[i - 1] ?? null, next: all[i + 1] ?? null };
+}

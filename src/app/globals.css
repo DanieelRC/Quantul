@@ -62,6 +62,40 @@ body {
   max-width: 64ch;
 }
 
+/* Secciones de lección: figura fija a la derecha en escritorio, arriba del texto en celular. */
+.seccion { margin-top: 3.5rem; }
+.seccion-titulo { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+.seccion-figura { margin-bottom: 1.5rem; }
+@media (min-width: 1024px) {
+  .seccion:not(.seccion--sin-figura) {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+  }
+  .seccion:not(.seccion--sin-figura) .seccion-titulo { grid-column: 1; grid-row: 1; }
+  .seccion-figura {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+    max-height: calc(100vh - 6rem);
+    overflow: auto;
+    margin-bottom: 0;
+  }
+  .seccion:not(.seccion--sin-figura) .seccion-texto { grid-column: 1; grid-row: 2; }
+}
+.puente { font-style: italic; color: var(--ink-muted); margin-top: 2rem; }
+.resalta {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.resalta:hover { color: var(--accent); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
